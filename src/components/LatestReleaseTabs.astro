@@ -1,74 +1,47 @@
 ---
-import { LinkButton } from "@astrojs/starlight/components";
-import { getLatestRelease } from "../lib/githubRelease";
+import { LinkButton, Aside } from "@astrojs/starlight/components";
+import { getLatestRelease, type GitHubAsset } from "../lib/githubRelease";
 
 const { assets } = await getLatestRelease();
 
-type Asset = {
-  name: string;
-  browser_download_url: string;
-};
-
-const findAsset = (pattern: RegExp): Asset | undefined =>
+const findAsset = (pattern: RegExp): GitHubAsset | undefined =>
   assets.find((asset) => pattern.test(asset.name));
 
-const windowsAsset = findAsset(/windows.*x64.*\.exe$/i);
-const macAsset = findAsset(/macos.*universal/i);
-const linuxAsset = findAsset(/linux.*x64$/i);
+const downloads = [
+  { label: "Windows (setup EXE)", asset: findAsset(/(?:setup|installer).*\.exe$/i) },
+  { label: "Windows (MSI)", asset: findAsset(/\.msi$/i) },
+  { label: "macOS (DMG)", asset: findAsset(/\.dmg$/i) },
+  { label: "Linux (AppImage)", asset: findAsset(/\.appimage$/i) },
+  { label: "Linux (DEB)", asset: findAsset(/\.deb$/i) },
+  { label: "Linux (RPM)", asset: findAsset(/\.rpm$/i) },
+].filter(
+  (entry): entry is { label: string; asset: GitHubAsset } =>
+    entry.asset !== undefined,
+);
 
-const fallbackHref = "https://github.com/mcgrizzz/Yomine/releases/latest";
+const releasesHref = "https://github.com/mcgrizzz/Yomine/releases";
 ---
 
 {
-  windowsAsset || macAsset || linuxAsset ? (
+  downloads.length > 0 ? (
     <div class="mt-3 flex flex-wrap gap-1">
-      {windowsAsset && (
+      {downloads.map(({ label, asset }) => (
         <LinkButton
-          href={windowsAsset.browser_download_url}
+          href={asset.browser_download_url}
           variant="secondary"
           icon="download"
           iconPlacement="start"
           class="h-8 justify-center"
         >
-          Windows
+          {label}
         </LinkButton>
-      )}
-
-      {macAsset && (
-        <LinkButton
-          href={macAsset.browser_download_url}
-          variant="secondary"
-          icon="download"
-          iconPlacement="start"
-          class="h-8 justify-center"
-        >
-          macOS
-        </LinkButton>
-      )}
-
-      {linuxAsset && (
-        <LinkButton
-          href={linuxAsset.browser_download_url}
-          variant="secondary"
-          icon="download"
-          iconPlacement="start"
-          class="h-8 justify-center"
-        >
-          Linux
-        </LinkButton>
-      )}
+      ))}
     </div>
   ) : (
-    <div class="mt-3">
-      <LinkButton
-        href={fallbackHref}
-        variant="secondary"
-        icon="external"
-        iconPlacement="end"
-        class="h-10 justify-center"
-      >
-        View latest release on GitHub
-      </LinkButton>
-    </div>
+    <Aside type="caution" title="No compatible installer in the latest release">
+      The latest release does not include a direct installer for your platform.{" "}
+      <a href={releasesHref}>View all Yomine releases</a> and look for a
+      Windows setup EXE/MSI, macOS DMG, or Linux AppImage/DEB/RPM.
+    </Aside>
   )
 }

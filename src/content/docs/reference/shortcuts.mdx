@@ -1,0 +1,29 @@
+---
+title: Keyboard and mouse shortcuts
+description: Shortcuts available in Yomine.
+sidebar:
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import { Kbd, KbdPicker } from 'starlight-kbd/components';
+
+<Aside type="tip" title="Select your operating system">
+  <KbdPicker />
+</Aside>
+
+| Action | Shortcut |
+| --- | --- |
+| Reapply the ignore-list and Anki filters | <Kbd mac="Command+R" windows="Ctrl+R" linux="Ctrl+R" /> or <Kbd mac="F5" windows="F5" linux="F5" /> |
+| Add or remove a term from the ignore list | <Kbd mac="Command+Left Click" windows="Ctrl+Left Click" linux="Ctrl+Left Click" /> |
+| Open the ignore action menu | Right-click a term |
+| Preview a definition | Hold <Kbd mac="Shift" windows="Shift" linux="Shift" /> while hovering a term or any word in an example sentence |
+| Select or deselect a term for batch mining | Click a term row, or its checkbox |
+| Select or clear every term | The checkbox in the table header |
+| Combine JLPT levels in the filter | <Kbd mac="Command+Left Click" windows="Ctrl+Left Click" linux="Ctrl+Left Click" /> a JLPT chip |
+| Select a range of JLPT levels | <Kbd mac="Shift+Left Click" windows="Shift+Left Click" linux="Shift+Left Click" /> a JLPT chip |
+| Close an open menu or dialog | <Kbd mac="Escape" windows="Escape" linux="Escape" /> |
+
+On macOS, Control-click opens the context menu; use Command-click for the direct ignore toggle.
+
+Term selection, the batch-mining bar, and the definition preview require Anki and Yomitan to be connected.

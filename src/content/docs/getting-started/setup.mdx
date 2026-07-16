@@ -1,0 +1,68 @@
+---
+title: Complete setup
+description: Finish first-run setup for dictionaries, Anki, and media players.
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import setupBanner from '../../../assets/setup-banner.png';
+import setupChecklist from '../../../assets/setup-checklist.png';
+import ankiSettings from '../../../assets/anki-settings.png';
+
+Yomine shows a setup banner until the required pieces are ready. Open the checklist from the banner to see what is missing and jump to the matching settings dialog.
+
+<Image src={setupBanner} alt="The yellow Setup Incomplete banner under Yomine's top bar on first launch." />
+
+## Checklist
+
+<Image src={setupChecklist} alt="The setup checklist mid-setup: tokenizer and default dictionary installed, Anki, notetypes, player, and the optional Yomitan items still incomplete." />
+
+The tokenizer and default dictionary install themselves on first run. Each remaining item has an action button that opens the matching dialog: **Setup Anki**, **Configure WebSocket**, **Configure URL** for Yomitan, and **+ Install Dictionary** for the Frequency Dictionaries dialog.
+
+## Configure Anki
+
+<Steps>
+
+1. **Install the AnkiConnect add-on** in Anki, then restart Anki.
+2. **Keep Anki open** while using Yomine.
+3. **Open Settings → Anki** in Yomine.
+4. **Refresh Notetypes** under **Add Notetype** if the notetype list is empty or out of date.
+5. **Choose a notetype**, then map its **Term Field** and **Reading Field**.
+6. **Map a Sentence Field** (optional). This lets Yomine mark exact sentences that are already in your Anki notes.
+7. **Click Add** to save the mapping. It appears under **Current Notetypes**, where you can edit or delete it later.
+8. **Click Save Settings.**
+
+</Steps>
+
+<Image src={ankiSettings} alt="Anki settings with two mapped notetypes under Current Notetypes, a green Connected status, and the Yomitan API URL showing Connected." />
+
+See [Anki integration](../../guides/anki/) for field-mapping details.
+
+## Configure media playback
+
+Yomine can seek either asbplayer or mpv.
+
+- **asbplayer:** open **Settings → WebSocket Server** and note the **Server Port** (default `8766`). Set asbplayer's WebSocket URL to `ws://127.0.0.1:8766`.
+- **mpv:** Yomine detects mpv automatically once mpv is running with its IPC socket enabled. Launch it from the **mpv** status indicator (**Launch video in MPV…**), or start mpv yourself with the socket path Yomine expects.
+
+See [Players](../../guides/players/) for the exact mpv command on each platform.
+
+## Configure one-click mining
+
+<Aside type="note">
+One-click mining uses Yomitan's local API to render card fields, then sends the note to Anki through AnkiConnect. It is optional; Yomine still works for finding and reviewing terms without it.
+</Aside>
+
+To enable it:
+
+1. **Install and configure Yomitan** in your browser.
+2. **Enable Yomitan's API server.**
+3. **Open Settings → Anki** in Yomine.
+4. **Keep the Yomitan URL** at `http://127.0.0.1:19633` unless you changed Yomitan's API address.
+5. **Use the Yomitan status check** in the Anki settings dialog.
+
+## Next step
+
+After the checklist is ready, open a subtitle file or load the active subtitle from asbplayer. Continue with [Mine your first session](../first-session/).

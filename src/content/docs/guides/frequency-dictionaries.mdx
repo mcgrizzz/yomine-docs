@@ -1,0 +1,32 @@
+---
+title: Frequency dictionaries
+description: Install dictionaries and control their contribution to rankings.
+sidebar:
+  order: 5
+---
+
+import { Image } from 'astro:assets';
+import frequencyDictionaries from '../../../assets/frequency-dictionaries.png';
+
+Yomine uses Yomitan-compatible frequency dictionaries to improve segmentation and rank useful terms. A default dictionary is installed during first-run setup.
+
+## Install a dictionary
+
+1. **Open Mining → Frequency Dictionaries.**
+2. **Install a recommended dictionary**, or choose a local Yomitan frequency ZIP.
+3. **Wait for import to finish**, then enable the dictionary.
+4. **Refresh the current file** to recalculate its terms and rankings.
+
+<Image src={frequencyDictionaries} alt="The Frequency Dictionaries dialog: recommended dictionaries with install/update state, and the installed list with enable toggles and weight sliders." />
+
+Only install archives from sources you trust. A malformed archive produces an import error rather than a usable ranking.
+
+## Enable, remove, and refresh
+
+The dictionary window lists installed sources and their enabled state. Disable a source to exclude it without deleting its data. Remove a dictionary only when you no longer need it; the default recommendation can be installed again.
+
+## Weights
+
+Use the frequency-weight controls to change how strongly each enabled source affects the combined frequency score. This is useful when one collection better matches the material you mine. Apply the weights, then refresh the loaded file.
+
+If every dictionary is disabled or a term is absent from all enabled dictionaries, it has unknown frequency. The table can include or exclude those rows with its `?` control.

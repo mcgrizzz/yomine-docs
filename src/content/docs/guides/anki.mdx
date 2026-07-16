@@ -1,0 +1,62 @@
+---
+title: Anki integration
+description: Configure AnkiConnect, note-type mappings, known-word filtering, and one-click mining.
+sidebar:
+  order: 3
+---
+
+import { Image } from 'astro:assets';
+import ankiSettings from '../../../assets/anki-settings.png';
+
+Yomine uses AnkiConnect to read your existing cards, estimate sentence knowledge, mark mined terms, and create cards through one-click mining.
+
+## Note-type mappings
+
+<Image src={ankiSettings} alt="Anki settings: the known interval threshold, two mapped notetypes with their term/reading/sentence fields, a green Connected status with Refresh Notetypes, and the Yomitan API URL showing Connected." />
+
+Open **Settings → Anki**. Under **Add Notetype**, click **Refresh Notetypes** if the list is empty or out of date, choose a notetype, then map:
+
+- **Term Field** to the field containing the Japanese word or expression.
+- **Reading Field** to its pronunciation field.
+- **Sentence Field** optionally, to the field containing the source sentence.
+
+Click **Add** to save the mapping; it appears under **Current Notetypes**, where you can edit or delete it later. Finish with **Save Settings**.
+
+Yomine fetches a sample note and guesses the fields — check them before saving.
+
+The optional sentence field powers mined-sentence markers. If you map it, Yomine can show a check mark when the exact displayed sentence already exists in one of your Anki notes.
+
+## Known interval threshold
+
+The **Known Interval Threshold** setting (default 30 days) controls when a card counts as known. Cards with a review interval greater than or equal to the threshold are treated as known for filtering and comprehension estimates.
+
+A lower value makes Yomine hide more words. A higher value keeps young cards visible longer.
+
+## One-click mining with Yomitan
+
+**Requires:** Anki + Yomitan connected.
+
+One-click mining is optional. Yomine shows a `+` button beside unmined terms in the results table.
+
+When you click `+`, Yomine:
+
+1. Asks Yomitan to render the term using your Yomitan card format.
+2. Sends the rendered fields to Anki through AnkiConnect.
+3. Includes the displayed sentence as context.
+4. Marks the term and sentence as mined in the table.
+
+If asbplayer is connected and the sentence has a timestamp, Yomine uses the asbplayer path so audio or screenshot enrichment can attach to the new card. Otherwise it creates the note directly.
+
+Configure the Yomitan API URL in **Settings → Anki**. The default is `http://127.0.0.1:19633`.
+
+## Refresh after Anki changes
+
+After changing note types, fields, decks, or review history in Anki, refresh Yomine's data:
+
+1. **Keep Anki open.**
+2. **Open Settings → Anki.**
+3. **Refresh Notetypes** under **Add Notetype** if field mappings changed.
+4. **Click Save Settings.**
+5. **Select the 🔄 refresh button** (or press <kbd>F5</kbd> / <kbd>Ctrl</kbd>/<kbd>Command</kbd> + <kbd>R</kbd>) to reload the current table.
+
+If Anki does not connect, see [Troubleshooting](../../reference/troubleshooting/#anki-does-not-connect).

@@ -1,0 +1,37 @@
+---
+title: Frequency analyzer
+description: Generate a frequency dictionary from your own subtitle collection.
+sidebar:
+  order: 6
+---
+
+import { Image } from 'astro:assets';
+import analyzerStart from '../../../assets/analyzer-start.png';
+import analyzerDuring from '../../../assets/analyzer-during.png';
+
+Open **Mining → Frequency Analyzer**.
+
+## Analyze a collection
+
+<Image src={analyzerStart} alt="The Frequency Analyzer with subtitle files added to the selection, the Balance corpus by source option, and the Start button." />
+
+1. **Add files or a folder.** Folder selection discovers analyzable files below that folder.
+2. **Remove unwanted paths** from the selection.
+3. **Enable Balance corpus by source** (optional). This down-samples oversized sources so one collection does not dominate the ranking.
+4. **Start the analysis.** The progress view can be cancelled safely.
+5. **Inspect the result.** Switch between the top and bottom 250 terms to catch unexpected output before export.
+
+<Image src={analyzerDuring} alt="The Frequency Analyzer running, showing analysis progress with a cancel control." />
+
+## Export
+
+Choose an output folder and complete the dictionary metadata:
+
+- Title
+- Author
+- Source URL
+- Revision prefix
+
+Select **Export as Yomitan ZIP**, **Export as CSV**, or both. **Pretty JSON output** makes generated JSON easier to inspect at the cost of a larger archive. **Exclude hapax** omits terms that appear only once in your collection.
+
+The Yomitan ZIP can be imported under **Mining → Frequency Dictionaries** or into another application that accepts Yomitan frequency archives. Use **New Analysis** to clear the previous selection and result.

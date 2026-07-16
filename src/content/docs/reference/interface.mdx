@@ -1,0 +1,65 @@
+---
+title: Interface reference
+description: A quick map of Yomine's interface.
+sidebar:
+  order: 1
+---
+
+## Top bar
+
+The sun/moon button changes the color theme. The **字** button switches between sans-serif and serif Japanese text.
+
+Once a file is loaded, a **🔄** refresh button appears. It reapplies the ignore list and Anki filters, the same as pressing <kbd>F5</kbd> or <kbd>Ctrl</kbd>/<kbd>Command</kbd> + <kbd>R</kbd>. There is no Refresh menu item.
+
+When a newer release is available, an **⬆ vX.Y.Z available** button appears in the top bar. Click it to download and install the update, or to open the release page when an in-app update is not possible.
+
+### File
+
+- **Open New File** — loads a local subtitle or text file.
+- **Load from asbplayer…** — imports the active subtitle from asbplayer when an asbplayer client is connected.
+- **Open Data Folder** — opens Yomine's local data directory.
+- **About Yomine** — shows the installed version, GitHub links, release links, issue reporting, and update controls.
+
+### Mining
+
+- **Ignore List** — reviews ignored terms.
+- **Part of Speech Filters** — controls which term types are visible.
+- **Frequency Dictionaries** — opens dictionary install, remove, update, enable, and weight controls.
+- **Frequency Analyzer** — builds a frequency list from a folder of files.
+
+### Settings
+
+- **Anki** — configures AnkiConnect, notetype mappings, the known interval threshold, sentence field mapping, and the Yomitan API URL used for one-click mining.
+- **WebSocket Server** — sets the asbplayer WebSocket server port and the asbplayer poll interval.
+- **Appearance** — configures UI scale, the definition popover scale, sentence marking, and knowledge underlines.
+- **Setup Checklist** — opens the first-run setup checklist.
+
+## Status indicators
+
+The connection indicators show whether Anki, asbplayer, mpv, and Yomitan are reachable. Yellow generally means configuration exists but the external app is not currently connected. Green means Yomine can communicate with it.
+
+The asbplayer and mpv indicators also open menus — asbplayer for follow modes, mpv for launching a video (**Launch video in MPV…**). The player Yomine is currently using is highlighted as the active mode.
+
+After you load a video from asbplayer, the asbplayer indicator turns yellow if that video is no longer asbplayer's active tab, because mined audio and screenshots are captured from the active tab.
+
+## Results table
+
+- **Selection checkbox** — appears on unmined rows when Anki and Yomitan are connected. Click a row or its checkbox to select it; the header checkbox selects all. Selecting terms shows a bar with a **Mine N** button for [batch mining](../../guides/watch-and-mine/#mine-several-at-once).
+- **Term** — the dictionary form and reading, with a JLPT-level tag when known. Ctrl-click or Cmd-click toggles the ignore list. Hold <kbd>Shift</kbd> while hovering to open a definition popover; each entry there has **+ Mine** and **Queue** buttons to mine or batch-select that specific definition (requires Yomitan).
+- **Sentence** — an example occurrence with navigation between occurrences. Hold <kbd>Shift</kbd> while hovering any word to look it up in a Yomitan definition popover.
+- **Frequency** — the weighted rank from enabled frequency dictionaries.
+- **POS** — the part of speech.
+- **Mine button** — appears as `+` when Anki is connected, Yomitan is reachable, and the term is not already mined.
+- **Mined marker** — appears as a check mark when the term or sentence is already in Anki, or was added during the current session.
+
+The filter bar above the table holds search, POS filters, a frequency range, and — when the content has JLPT-tagged terms — a **JLPT** row of level chips (see [Mining results](../../guides/mining-results/#search-and-filters)).
+
+Right-click the term-table header and choose **Edit columns…** to reorder or hide columns — drag to reorder, untick to hide, then **Done**. The **Term** column always stays visible, and hiding the **JLPT** column removes the per-term level tag.
+
+## Knowledge summary
+
+The summary card can show either Anki coverage or estimated knowledge. Click the card title to switch modes. JLPT and frequency bands appear when Yomine has enough Anki and frequency data for the loaded content.
+
+## Modals
+
+Most dialogs stage changes until you click **Save Settings** or the relevant action button. Closing or cancelling a settings dialog discards unsaved staged changes.

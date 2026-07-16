@@ -1,0 +1,80 @@
+---
+title: asbplayer and mpv
+description: Load subtitle media and seek directly to sentence timestamps.
+sidebar:
+  order: 2
+---
+
+import { Image } from 'astro:assets';
+import statusGreen from '../../../assets/status-indicators-green.png';
+import asbplayerLoadDialog from '../../../assets/asbplayer-load-dialog.png';
+import mpvLaunchMenu from '../../../assets/mpv-launch-menu.png';
+
+## Status indicators
+
+<Image src={statusGreen} alt="The top-right status indicators with asbplayer, Anki, and Yomitan green and mpv grey." />
+
+The indicators report the current state:
+
+- **asbplayer green:** a WebSocket client is connected.
+- **asbplayer yellow:** Yomine's server is running and waiting for a client.
+- **asbplayer yellow (after loading):** a client is connected, but the loaded video is no longer asbplayer's active tab; mined media would come from the wrong video.
+- **asbplayer red:** the server failed; hover for the error.
+- **mpv green:** Yomine detected the mpv IPC socket.
+- **grey:** the corresponding player is unavailable.
+
+The player Yomine is currently using is highlighted as the active mode. Mined cards receive audio or screenshots only in asbplayer mode; mpv mode still seeks but captures no media.
+
+## Load from asbplayer
+
+After asbplayer connects, select **File → Load from asbplayer…** or select its status indicator. Refresh the list if a recently opened video is missing, then select **Load**. A loaded session is named after its subtitle file rather than the browser tab, so it stays recognizable in recent files.
+
+<Image src={asbplayerLoadDialog} alt="The Load from asbplayer dialog: a media entry with subtitles marked as the active tab, a Load button, and the two follow-mode checkboxes." />
+
+Opening a normal subtitle file disables automatic following until you load from asbplayer again.
+
+Once a video is loaded, a marker beside its title reports whether it is asbplayer's **active tab**. Because mining captures audio and screenshots from the active tab, keep the loaded video active in asbplayer when you mine. The asbplayer status menu also shows the current active tab's title.
+
+### Follow modes
+
+- **Follow new videos** loads newly detected media, such as the next episode. Switching among already-open tabs does not trigger it.
+- **Follow active tab** loads a different subtitle-bearing video when you make its tab active.
+
+Set these options in the load dialog or from the asbplayer status menu. They persist between sessions. Follow modes start working after you load from asbplayer once; opening a local file pauses them until you load from asbplayer again.
+
+## WebSocket Server settings
+
+Open **Settings → WebSocket Server** to change two things:
+
+- **Server Port** (default `8766`). Save and restart the server, then set asbplayer's URL to `ws://localhost:PORT`.
+- **asbplayer poll interval** (default 3 seconds). This is how often Yomine checks asbplayer for the current media and subtitle list.
+
+## mpv
+
+Yomine detects mpv automatically once mpv is running with its IPC socket enabled. IPC is the socket mpv uses to accept commands from other programs.
+
+### Launch mpv from Yomine
+
+Select the **mpv** status indicator, then choose **Launch video in MPV…** and pick a video file. Yomine opens mpv on the IPC endpoint it polls, so the indicator turns green within about a second. This option is disabled while mpv is already connected.
+
+<Image src={mpvLaunchMenu} alt="The mpv indicator menu with an MPV not detected note and the Launch video in MPV option." />
+
+If Yomine cannot find the mpv executable, the menu adds a **Locate mpv…** button. Pick the mpv executable once; Yomine saves it as the **mpv path** setting (default `mpv`) and retries the launch.
+
+### Start mpv manually
+
+You can also start mpv yourself. The socket path is fixed, so start mpv with the exact path for your platform:
+
+On macOS or Linux:
+
+```sh
+mpv --input-ipc-server=/tmp/mpv-socket video-file.mkv
+```
+
+On Windows:
+
+```powershell
+mpv --input-ipc-server=\\.\pipe\tmp\mpv-socket video-file.mkv
+```
+
+When detected, Yomine uses mpv for seeking. Select a sentence timestamp in the term table to jump to that moment. If seeking does not work, confirm mpv is running with the exact socket path above.

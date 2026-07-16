@@ -1,0 +1,192 @@
+---
+title: Troubleshooting
+description: Start from the symptom you see and get back to a working Yomine workflow.
+sidebar:
+  order: 3
+---
+
+import { Image } from 'astro:assets';
+import statusYellow from '../../../assets/status-indicators-yellow.png';
+
+Start from the symptom you see. Each section lists the likely causes, then the steps to fix them. The sections run roughly in setup order: installing and updating the app first, then setup, loading content, mining, and players.
+
+## A download is not shown
+
+The install page only shows the packaged installer assets from the latest release: the Windows setup EXE or MSI, the macOS DMG, and the available Linux packages. Open the Releases page if you need to inspect every uploaded asset.
+
+## Updates do not install in-app
+
+Open **File → About Yomine** and click **Check for updates**. If Yomine can reach GitHub but cannot install the update directly, use **Open release page** and install the package for your platform manually.
+
+The signature and app-archive files listed on a release are used by the in-app updater. Most users should not download them directly.
+
+## Setup checklist stays incomplete
+
+Start here when the setup banner stays visible.
+
+1. Open the setup checklist from the banner.
+2. Fix the required items first: tokenizer, default frequency dictionary, AnkiConnect, Anki notetypes, and player detection.
+3. Fix optional items only when you need that workflow: Yomitan for one-click mining, additional dictionaries for better ranking.
+4. After changing settings, refresh the current file or restart Yomine if the status does not update.
+
+Related details: [Complete setup](../../getting-started/setup/).
+
+## No terms appear after loading content
+
+Likely causes:
+
+- The file has no readable Japanese text.
+- Filters are hiding every term.
+- Tokenizer or dictionary loading did not finish.
+- The file format is unsupported or encoded incorrectly.
+
+Try this:
+
+1. Clear the search box.
+2. Relax the POS, known-word, frequency, and ignore filters.
+3. Confirm the loading overlay is gone.
+4. Try a small known-good SRT, ASS, SSA, or text file.
+5. If the file still fails, see [A subtitle file will not open](#a-subtitle-file-will-not-open).
+
+## A subtitle file will not open
+
+Confirm the file is a supported subtitle or text file and that it is encoded as readable text. If the file came from an archive or download manager, extract it first and try opening the extracted file.
+
+## Language tools do not finish loading
+
+Leave Yomine open until the loading overlay finishes. On first run, it may need to download tokenizer data and the default frequency dictionary. If the download fails, restart Yomine and try again.
+
+## Anki does not connect
+
+Check these items:
+
+1. Anki is open.
+2. The AnkiConnect add-on is installed and enabled.
+3. No firewall or security tool is blocking local connections.
+4. Yomine can reach AnkiConnect at the default local address.
+5. In **Settings → Anki**, under **Add Notetype**, you clicked **Refresh Notetypes** to load the notetype list.
+
+## Known-word filtering is unavailable
+
+Start here when known words are no longer hidden or coloured.
+
+Likely causes:
+
+- Anki is closed.
+- AnkiConnect is missing or disabled.
+- Yomine has no notetype mappings.
+- The mapped fields do not match the notes you expect Yomine to inspect.
+
+Try this:
+
+1. Open Anki.
+2. Confirm AnkiConnect is installed.
+3. Open **Settings → Anki**.
+4. Under **Add Notetype**, click **Refresh Notetypes**.
+5. Add or verify the notetype mappings, then click **Save Settings**.
+6. Refresh the table.
+
+Related details: [Anki integration](../../guides/anki/).
+
+## One-click mining is unavailable
+
+Start here when the `+` button is missing or disabled. The `+` button appears only when both Anki and Yomitan are connected.
+
+Likely causes:
+
+- Yomitan's API is not reachable.
+- AnkiConnect is not reachable.
+- The term is already mined.
+- asbplayer is temporarily busy recording a mined line.
+
+Try this:
+
+1. Open the browser profile where Yomitan is installed.
+2. Confirm Yomitan's API server is enabled.
+3. Open **Settings → Anki** and verify the Yomitan URL.
+4. Confirm Anki is open.
+5. Wait if Yomine says asbplayer is busy.
+6. Refresh the table.
+
+Related details: [One-click mining with Yomitan](../../guides/anki/#one-click-mining-with-yomitan), [Yomitan does not connect](#yomitan-does-not-connect), and [One-click mining fails](#one-click-mining-fails).
+
+## One-click mining fails
+
+Check Anki and Yomitan first. One-click mining needs both AnkiConnect and the Yomitan API.
+
+If the term has no Yomitan dictionary entry, Yomine cannot create the rendered card. Add or enable the dictionary in Yomitan, then try again.
+
+If asbplayer is busy recording a mined line, Yomine temporarily disables mine and seek actions until asbplayer finishes.
+
+## Yomitan does not connect
+
+Yomitan is only required for one-click mining. If the setup checklist shows Yomitan as disconnected:
+
+1. Open the browser profile where Yomitan is installed.
+2. Confirm Yomitan's local API server is enabled.
+3. In Yomine, open **Settings → Anki**.
+4. Confirm the Yomitan URL is `http://127.0.0.1:19633`, unless you changed it in Yomitan.
+5. Use the status check in the Anki settings dialog.
+
+The `+` mine buttons appear only when both Anki and Yomitan are connected, so a disconnected Yomitan hides them. The rest of the mining table still works.
+
+## Timestamp seeking fails
+
+Start here when clicking a timestamp does not move the video.
+
+Likely causes:
+
+- No player is connected.
+- The source has no timestamp.
+- asbplayer has no active subtitle track.
+- mpv is not running with its IPC socket enabled.
+
+Try this:
+
+1. Confirm the asbplayer or mpv indicator is connected.
+2. Confirm the loaded source is subtitle-based, not plain text.
+3. For asbplayer, load media and subtitles in the browser first.
+4. For mpv, confirm mpv is running with the exact socket path Yomine expects (see [Players](../../guides/players/#mpv)).
+
+Related details: [Players](../../guides/players/), [Load from asbplayer is disabled](#load-from-asbplayer-is-disabled), and [mpv is not detected](#mpv-is-not-detected).
+
+## asbplayer stays yellow
+
+<Image src={statusYellow} alt="The asbplayer status indicator showing a yellow dot." />
+
+A yellow asbplayer indicator usually means no WebSocket client is connected. Make sure asbplayer is open, the browser extension is enabled, and asbplayer's URL uses the same port as **Settings → WebSocket Server**.
+
+## Load from asbplayer is disabled
+
+Yomine can only load from asbplayer after a WebSocket client is connected and asbplayer has an active subtitle track. Load media and subtitles in asbplayer first, then try again.
+
+## mpv is not detected
+
+Yomine detects mpv automatically, but only when mpv is running with its IPC socket at the exact path Yomine expects. There are no mpv settings inside Yomine to change. Start mpv with the platform-specific command shown in [Players](../../guides/players/#mpv), then it should be detected. Restart mpv if you launched it without the IPC option.
+
+## Frequency ranking looks wrong
+
+Start here when ranks look off or terms have no frequency at all.
+
+Likely causes:
+
+- No dictionary is installed or enabled.
+- The wrong dictionary has the highest weight.
+- The current file was not refreshed after dictionary changes.
+- The term has no frequency value in the enabled dictionaries.
+
+Try this:
+
+1. Open **Mining → Frequency Dictionaries**.
+2. Confirm at least one dictionary is installed and enabled.
+3. Check the dictionary weights.
+4. Refresh the current file.
+5. Enable the option to keep no-frequency terms if you want to see unmatched terms.
+
+Related details: [Frequency dictionaries](../../guides/frequency-dictionaries/).
+
+## Changes are not reflected in the table
+
+Yomine does not always reprocess the current table automatically after external state changes.
+
+Once a file is loaded, select the **🔄** refresh button, press <kbd>F5</kbd>, or press <kbd>Ctrl</kbd>/<kbd>Command</kbd> + <kbd>R</kbd> after changing Anki mappings, frequency dictionaries, filters, or player state. If the issue persists, close and reopen the current file.

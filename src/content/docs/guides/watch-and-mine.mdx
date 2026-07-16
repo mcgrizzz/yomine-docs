@@ -1,0 +1,107 @@
+---
+title: Watch and mine
+description: Mine Japanese vocabulary from subtitles, review terms in context, and create Anki cards.
+sidebar:
+  order: 1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import termRow from '../../../assets/term-row.png';
+import batchBar from '../../../assets/batch-bar.png';
+
+## Prerequisites
+
+Before starting:
+
+- Yomine is installed and first-run loading has finished.
+- Anki is open with AnkiConnect installed.
+- At least one Anki notetype is mapped in **Settings → Anki**.
+- A frequency dictionary is installed and enabled.
+- For timestamp seeking, asbplayer or mpv is connected.
+- For one-click mining, Yomitan's API is reachable.
+
+If one of these is not true, see [Troubleshooting](../../reference/troubleshooting/) before continuing.
+
+## Load content
+
+Choose one source:
+
+- **Open local subtitles.** Use **File → Open New File**, drag a supported file into Yomine, or select **Open New File** from the welcome screen.
+- **Load from asbplayer.** Open media and subtitles in asbplayer, confirm the asbplayer indicator is connected, then use **File → Load from asbplayer…**
+
+**Supported formats:** SRT, ASS, SSA, and text sources. Subtitle sources can provide timestamps for seeking and media-aware mining.
+
+## Reduce the table to useful terms
+
+Start broad, then narrow to terms useful for the content you are watching. Do not try to clear the whole table.
+
+| To… | Do this |
+| --- | --- |
+| Gauge how much remains | Check the shown, known, and total counts at the top of the window |
+| Find a specific term | Search by word, reading, sentence, or part of speech |
+| Drop unwanted categories | Use the POS filters |
+| See common terms first | Sort by **Frequency** |
+| Order by chronology, occurrence count, or comprehension estimate | Sort in **Sentence** mode |
+| Hide obvious noise | Ctrl-click or Cmd-click a term to add it to the ignore list |
+
+## Inspect the sentence
+
+For each candidate term:
+
+- **Read the example sentence.**
+- **Move between occurrences** if the term appears more than once.
+- **Seek the connected video** with the timestamp button.
+- **Check knowledge underlines** when Anki filtering is active.
+- **Prefer the occurrence** that gives the clearest sentence context.
+
+If the timestamp button does nothing, go to [Timestamp seeking fails](../../reference/troubleshooting/#timestamp-seeking-fails).
+
+## Mine a card
+
+**Requires:** Anki + Yomitan connected.
+
+Unmined terms show a `+` button.
+
+<Image src={termRow} alt="A term row with the + mine button beside the term, occurrence navigation, and a timestamp." />
+
+<video autoplay loop muted playsinline style="width: 100%; border-radius: 0.5rem;" aria-label="Clicking the + button on a term mines it; a ✓ mined marker replaces the button once the card is created.">
+	<source src="/clips/mine-clip.webm?v=1" type="video/webm" />
+	<source src="/clips/mine-clip.mp4?v=1" type="video/mp4" />
+</video>
+
+1. **Select the occurrence** you want to use.
+2. **Click `+`.**
+3. **Wait for the mining indicator** to finish.
+4. **Confirm the check mark** appears beside the term or sentence.
+5. **Open the matching Anki note** if the check mark is clickable, to inspect it.
+
+<Aside type="note">
+When asbplayer is connected and the sentence has a timestamp, Yomine uses the asbplayer mining path so audio or screenshots can be attached by asbplayer. Otherwise, Yomine creates the Anki note directly through AnkiConnect.
+</Aside>
+
+If the `+` button is missing or mining fails, go to [One-click mining is unavailable](../../reference/troubleshooting/#one-click-mining-is-unavailable).
+
+## Mine several at once
+
+**Requires:** Anki + Yomitan connected.
+
+Queue a batch instead of mining one card at a time.
+
+<Image src={batchBar} alt="The selection bar showing a count of selected terms with the Mine N button, above rows with ticked selection checkboxes." />
+
+1. **Select rows.** Click a row (or its checkbox) to select it; the header checkbox selects every unmined term.
+2. **Click Mine N.** A selection bar shows the count.
+3. **Resolve conflicts if a dialog appears.** It means two or more selected terms share one sentence — pick a winner for each, or reassign a term to a different occurrence.
+4. **Let the queue run.** Yomine mines one card at a time, in timestamp order. Progress shows in the bar, and you can **Cancel** between cards; the in-flight card still finishes.
+5. **Review the results.** Failures are collected and reported at the end without stopping the queue, and Anki opens on the newly mined cards.
+
+## Refresh after changes
+
+**Refresh the table** after changing Anki mappings, review history, dictionaries, filters, or player state. Once a file is loaded, a **🔄** refresh button appears in the top bar — select it, press <kbd>F5</kbd>, or press <kbd>Ctrl</kbd>/<kbd>Command</kbd> + <kbd>R</kbd>.
+
+## Related reference
+
+- [Anki integration](../anki/)
+- [Mining results](../mining-results/)
+- [Players](../players/)
