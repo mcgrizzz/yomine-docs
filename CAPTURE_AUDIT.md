@@ -1,5 +1,7 @@
 # Capture audit and handoff
 
+> Safety: the capture rig never deletes Anki notes or empties a deck. Repeat captures use a disposable profile or fresh fixture and fail safely on duplicates.
+
 This file is the tracked checkpoint for the documentation media pass. The capture rig lives at `../capture/`, outside the nested `starlight/` Git worktree.
 
 ## Capture policy
