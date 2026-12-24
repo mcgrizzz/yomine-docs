@@ -1,0 +1,47 @@
+---
+title: How Yomine processes content
+description: Understand how source text becomes ranked terms, sentence contexts, and Anki-aware mining results.
+sidebar:
+  order: 1
+---
+
+Yomine turns a source file into a vocabulary workspace in several stages. Each stage answers a different question, which is why changing dictionaries or Anki settings can require a refresh.
+
+## 1. Parse the source
+
+Yomine reads SRT, ASS, SSA, TXT, and selected EPUB chapters or parts. A local video supplies external or embedded text subtitles. Subtitle formats preserve sentence timestamps; text and books do not. Formatting and subtitle markup are removed before Japanese analysis.
+
+## 2. Segment Japanese text
+
+The tokenizer divides each sentence into words and expressions, normalizes readings, and considers inflected forms. This is why the displayed dictionary form may differ from the exact characters in the subtitle.
+
+## 3. Apply frequency information
+
+Enabled frequency dictionaries provide ranks for recognized terms. Yomine combines those values using the configured source weights. Frequency information also helps choose among possible segmentations.
+
+Terms absent from every enabled source remain available as unknown-frequency terms when the `?` filter is enabled.
+
+## 4. Compare with Anki
+
+For every mapped note type, Yomine reads the configured Term and Reading fields through Tsunagi or AnkiConnect. Confirmed vocabulary matches are filtered independently of card maturity. Review intervals determine comprehension credit; **Review interval for full credit** controls when a matched card receives full credit. An optional Sentence field enables exact-sentence matches.
+
+Anki affects filtering, knowledge underlines, mined markers, and comprehension estimates. It does not provide frequency data or Japanese definitions.
+
+## 5. Build the results table
+
+Occurrences of the same term are grouped together. The table then exposes:
+
+- Dictionary form and reading
+- Part of speech
+- JLPT tag when available
+- Combined frequency
+- Example-sentence occurrences
+- Anki and mined states
+- Optional definition and card-creation actions from Yomitan
+
+## Why refresh exists
+
+The processed table is a snapshot. Changes to dictionaries, weights, Anki mappings, review history, ignored terms, filters, or player state do not always rebuild it automatically. Refreshing reapplies that external state without reopening the source.
+
+Use **🔄**, <kbd>F5</kbd>, or <kbd>Ctrl</kbd>/<kbd>Command</kbd> + <kbd>R</kbd> after those changes.
+

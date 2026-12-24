@@ -1,0 +1,42 @@
+---
+title: Mining queue
+description: Mining queue with your own content.
+tableOfContents: false
+prev: false
+next: false
+---
+
+import Screenshot from '../../../components/Screenshot.astro';
+import queueReview from '../../../assets/mining-queue-review.png';
+import Disclosure from '../../../components/Disclosure.astro';
+import LinkedSections from '../../../components/LinkedSections.astro';
+
+<LinkedSections />
+
+Queue the words you want, review them, then mine. [Mine your first cards](/getting-started/first-card/) walks through this with your own content.
+
+<span id="mine-one-term"></span>
+<span id="choose-a-specific-definition"></span>
+<span id="mine-several-terms-at-once"></span>
+
+| To… | Use… |
+| --- | --- |
+| Add or remove a word | Its row or checkbox |
+| Choose a definition before adding | Hold <kbd>Shift</kbd> over the word, then **Queue** beside the definition you want |
+| Check or change queued cards | **Review…** in the selection bar |
+| Mine the queue | **Mine N** in the selection bar, or **Mine N cards** in review |
+| Empty the queue | **Clear** in the selection bar |
+
+Selecting a row uses its current sentence and the top definition and default card format. **Review…** lets you change these. Words hidden by filters remain queued.
+
+<Screenshot src={queueReview} alt="Review selection window with queued words on the left, the selected word's sentence and definition on the right, and Mine 25 cards below." />
+
+If queued words share a sentence, resolve the sentence choices when prompted. Check the summary after mining.
+
+<Disclosure id="add-or-remove-an-ignored-term" title="Hide a word you don't want to study">
+
+**Ctrl-click** a term, or **Command-click** on macOS, to toggle it in the ignore list. You can also right-click it or open **Mining → Ignore List**.
+
+</Disclosure>
+
+[A batch stopped or has missing media?](/guides/batch-recovery/)

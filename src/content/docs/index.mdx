@@ -1,56 +1,17 @@
 ---
 title: Yomine
-description: Find useful Japanese vocabulary in the content you watch.
+description: Make Anki cards from Japanese videos and books.
 template: splash
 hero:
-  tagline: Find useful Japanese words and expressions in native content
-  image:
-    file: ../../assets/icon.png
-  actions:
-    - text: Install Yomine
-      link: getting-started/install/
-      icon: download
-    - text: Mine your first file
-      link: getting-started/first-session/
-      icon: right-arrow
+  title: Turn a sentence into an Anki card.
+tableOfContents: false
+prev: false
+next: false
+editUrl: false
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+import DocsHomePaths from '../../components/DocsHomePaths.astro';
+import DocsVersionNotice from '../../components/DocsVersionNotice.astro';
 
-<video autoplay loop muted playsinline style="width: 100%; border-radius: 0.5rem;" aria-label="Yomine mining a term: the cursor clicks the + button beside a term and a check mark appears once the Anki card is created.">
-	<source src="/clips/hero.webm?v=3" type="video/webm" />
-	<source src="/clips/hero.mp4?v=3" type="video/mp4" />
-</video>
-
-Pick the task closest to what you want to do, then follow that page.
-
-## Choose your task
-
-<CardGrid stagger>
-	<Card title="Mine vocabulary from a subtitle file" icon="document">
-		Follow the end-to-end workflow from opening subtitles to creating Anki cards: [Watch and mine](guides/watch-and-mine/).
-	</Card>
-	<Card title="Load subtitles from asbplayer" icon="seti:video">
-		Use Yomine alongside active video playback: [Watch and mine](guides/watch-and-mine/#load-content).
-	</Card>
-	<Card title="Create cards with one click" icon="right-arrow">
-		Configure Anki and Yomitan, then use the `+` button in the results table: [One-click mining](guides/watch-and-mine/#mine-a-card).
-	</Card>
-	<Card title="Something is not working" icon="warning">
-		Start from symptoms instead of settings: [Troubleshooting](reference/troubleshooting/).
-	</Card>
-	<Card title="Build a frequency dictionary" icon="database">
-		Analyze a collection of files and export CSV or Yomitan dictionary data: [Frequency analyzer](guides/frequency-analyzer/).
-	</Card>
-	<Card title="Look up a control or menu item" icon="open-book">
-		Use reference pages when you already know what you need: [Interface reference](reference/interface/).
-	</Card>
-</CardGrid>
-
-## Start here
-
-1. [Install Yomine](getting-started/install/) for your operating system.
-2. [Complete the setup checklist](getting-started/setup/) for Anki and your video player.
-3. [Mine your first subtitle file](getting-started/first-session/).
-
-These docs describe the current Yomine desktop app.
+<DocsVersionNotice />
+<DocsHomePaths />

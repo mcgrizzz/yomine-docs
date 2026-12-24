@@ -1,0 +1,15 @@
+---
+interface Props { href: string; label: string; }
+const { href, label } = Astro.props;
+---
+<a class="next-step" href={href}>
+  <span><small>Next</small><strong>{label}</strong></span>
+  <span aria-hidden="true">→</span>
+</a>
+<style>
+  .next-step { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 2.5rem; padding: 1.1rem 1.25rem; border: 1px solid var(--docs-line); border-radius: 0.65rem; text-decoration: none; color: var(--docs-ink); background: var(--docs-surface); }
+  .next-step:hover { border-color: var(--sl-color-accent); }
+  small { display: block; margin-bottom: 0.25rem; color: var(--docs-muted); font-size: 0.8rem; }
+  strong { font-size: 1.05rem; font-weight: 650; }
+  .next-step > span:last-child { color: var(--sl-color-accent); font-size: 1.4rem; }
+</style>

@@ -1,0 +1,20 @@
+<script>
+  function revealLinkedSection() {
+    if (!location.hash) return;
+    let target: HTMLElement | null;
+    try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); }
+    catch { return; }
+    if (!target) return;
+    for (let node: HTMLElement | null = target; node; node = node.parentElement) {
+      if (node instanceof HTMLDetailsElement) node.open = true;
+    }
+    const panel = target.closest('[role="tabpanel"]');
+    if (panel) {
+      const tabId = panel.getAttribute('aria-labelledby');
+      if (tabId) document.getElementById(tabId)?.click();
+    }
+    requestAnimationFrame(() => target?.scrollIntoView({ block: 'start' }));
+  }
+  revealLinkedSection();
+  addEventListener('hashchange', revealLinkedSection);
+</script>

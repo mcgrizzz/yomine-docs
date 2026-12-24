@@ -1,32 +1,57 @@
 ---
-title: Frequency dictionaries
-description: Install dictionaries and control their contribution to rankings.
-sidebar:
-  order: 5
+title: Add a frequency dictionary
+description: Rank words using dictionaries that match your reading and viewing.
+tableOfContents: false
+prev: false
+next: false
 ---
 
-import { Image } from 'astro:assets';
-import frequencyDictionaries from '../../../assets/frequency-dictionaries.png';
+import { Steps } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextStep from '../../../components/NextStep.astro';
+import Disclosure from '../../../components/Disclosure.astro';
+import LinkedSections from '../../../components/LinkedSections.astro';
+import dictionaries from '../../../assets/frequency-dictionaries.png';
 
-Yomine uses Yomitan-compatible frequency dictionaries to improve segmentation and rank useful terms. A default dictionary is installed during first-run setup.
+<LinkedSections />
 
-## Install a dictionary
+Yomine includes a default frequency dictionary. Add another when you want rankings that better match what you watch or read.
+
+<span id="install-a-dictionary"></span>
+<Steps>
 
 1. **Open Mining → Frequency Dictionaries.**
-2. **Install a recommended dictionary**, or choose a local Yomitan frequency ZIP.
-3. **Wait for import to finish**, then enable the dictionary.
-4. **Refresh the current file** to recalculate its terms and rankings.
 
-<Image src={frequencyDictionaries} alt="The Frequency Dictionaries dialog: recommended dictionaries with install/update state, and the installed list with enable toggles and weight sliders." />
+   Choose a recommended dictionary, or import a Yomitan-compatible ZIP from your computer.
 
-Only install archives from sources you trust. A malformed archive produces an import error rather than a usable ranking.
+   <Screenshot src={dictionaries} alt="Frequency Dictionaries with JPDB and Jiten recommendations, installed dictionaries, and weight controls." caption="Manage the dictionaries that contribute to your word rankings." />
 
-## Enable, remove, and refresh
+2. **Enable the dictionary.**
 
-The dictionary window lists installed sources and their enabled state. Disable a source to exclude it without deleting its data. Remove a dictionary only when you no longer need it; the default recommendation can be installed again.
+   Wait for the import to finish, then enable the new source.
 
-## Weights
+3. **Refresh your loaded file.**
 
-Use the frequency-weight controls to change how strongly each enabled source affects the combined frequency score. This is useful when one collection better matches the material you mine. Apply the weights, then refresh the loaded file.
+   Yomine recalculates the rankings using the enabled dictionaries.
 
-If every dictionary is disabled or a term is absent from all enabled dictionaries, it has unknown frequency. The table can include or exclude those rows with its `?` control.
+</Steps>
+
+<Disclosure id="change-dictionary-weights" title="Give one dictionary more influence" variant="info">
+
+Open the frequency-weight controls and raise the weight of sources that match your material. Lower weights for less relevant sources, apply, and refresh the file.
+
+If a word is absent from every enabled dictionary, its frequency is unknown. The results table's **Unranked** checkbox includes or excludes these words.
+
+See [how combined rankings work](/explanation/frequency-ranking/) for the calculation.
+
+</Disclosure>
+
+<Disclosure id="enable-disable-or-remove-a-dictionary" title="Disable or remove a dictionary" variant="info">
+
+Disable it to leave it out of the rankings while keeping its data. Enable it again and refresh to bring it back.
+
+Remove it to delete the stored data. You can reinstall the default recommendation from the same dialog.
+
+</Disclosure>
+
+<NextStep href="/guides/mining/" label="Choose and mine words" />

@@ -1,0 +1,86 @@
+---
+title: "Let Yomine pick words"
+description: "Review suggested words from each video before mining them."
+tableOfContents: false
+prev: false
+next: false
+---
+
+import autoReview from '../../../assets/auto-mode-review.png';
+import pickScore from '../../../assets/auto-pick-score.png';
+import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+import Disclosure from '../../../components/Disclosure.astro';
+import LinkedSections from '../../../components/LinkedSections.astro';
+import Screenshot from '../../../components/Screenshot.astro';
+import auto from '../../../assets/auto-mode-settings-current.png';
+
+<LinkedSections />
+
+Auto mode chooses useful words from each video. Try it after you've made a working card from [local video](/guides/local-media/) or [asbplayer](/guides/players/).
+
+<span id="choose-what-happens-on-each-video"></span>
+**Off** leaves mining manual. **Review** waits for you. **Mine** starts after a short countdown without asking.
+
+Start with **Review** so you can check its picks before creating cards.
+
+<Steps>
+
+1. **Set a small card count.**
+
+   Open **Mining → Auto Mode**. Choose **Fixed count**, set it to a few cards, and save.
+
+   <Screenshot src={auto} alt="Auto Mode settings with fixed count, score threshold, and scoring controls." caption="Fixed count is a maximum. A video can have fewer eligible words." />
+
+2. **Choose Review.**
+
+   <span id="start-with-review"></span>
+
+   Open the **Auto mode** menu, choose **Review**, then open a video.
+
+   <Screenshot src={autoReview} alt="Auto mode set to Review, waiting for new subtitles, beside Select picks." />
+
+3. **Check the picks.**
+
+   Remove words you don't want. Compare their sentences and inspect definitions with **Shift**.
+
+4. **Mine the selection.**
+
+   Select **Mine N cards** in review. Check the summary when it finishes. The next video gets a new set of picks.
+
+</Steps>
+
+
+
+<Disclosure id="configure-card-count-and-scoring" title="How do the score and filters affect picks?" variant="info">
+
+The score adds frequency, word-type, and JLPT points. Frequency points adapt to your estimated Anki vocabulary.
+
+Choose **Fixed count** for a card limit, or **Score threshold** for a minimum score with an optional cap. POS, JLPT, frequency, and uncertain-match controls affect picks. Search text is ignored.
+
+Already-mined words, missing definitions, and shared sentences can reduce the count. [Settings and defaults](/reference/settings/#auto-mode).
+
+Open **Why score** in review to inspect a word's points.
+
+<Screenshot src={pickScore} alt="Why score 85 expanded in review, showing frequency, word-type, and JLPT points." />
+
+</Disclosure>
+
+<Disclosure id="continue-through-videos" title="Can it continue through several videos?" variant="info">
+
+Open a folder or several local videos to make a queue. In asbplayer, use **Follow new videos**.
+
+Processed videos can be skipped. **Mine anyway** runs one again. Review those picks before repeating a video.
+
+</Disclosure>
+
+<Disclosure title="How do I stop it?" variant="info">
+
+Choose **Off** during the countdown. Once a batch starts, use **Stop**; a card already in progress can finish.
+
+On restart, an enabled automatic mode returns as **Review**, including if you last used **Mine**.
+
+</Disclosure>
+
+[No words picked? Check the possible causes.](/guides/troubleshooting/#auto-mode-selects-no-cards)
+
+If a batch stops or has missing media, use [batch recovery](/guides/batch-recovery/).

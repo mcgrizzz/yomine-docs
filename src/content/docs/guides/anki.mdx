@@ -1,62 +1,62 @@
 ---
-title: Anki integration
-description: Configure AnkiConnect, note-type mappings, known-word filtering, and one-click mining.
-sidebar:
-  order: 3
+title: "Anki connections & fields"
+description: "Adjust connections, field mappings, and comprehension credit."
+tableOfContents: false
+prev: false
+next: false
 ---
 
-import { Image } from 'astro:assets';
-import ankiSettings from '../../../assets/anki-settings.png';
+import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+import NextStep from '../../../components/NextStep.astro';
+import Disclosure from '../../../components/Disclosure.astro';
+import LinkedSections from '../../../components/LinkedSections.astro';
 
-Yomine uses AnkiConnect to read your existing cards, estimate sentence knowledge, mark mined terms, and create cards through one-click mining.
 
-## Note-type mappings
+<LinkedSections />
 
-<Image src={ankiSettings} alt="Anki settings: the known interval threshold, two mapped notetypes with their term/reading/sentence fields, a green Connected status with Refresh Notetypes, and the Yomitan API URL showing Connected." />
+For your first connection, follow [Connect your setup](/getting-started/connect/). Use this page to change an existing setup.
 
-Open **Settings → Anki**. Under **Add Notetype**, click **Refresh Notetypes** if the list is empty or out of date, choose a notetype, then map:
+## Note type fields
 
-- **Term Field** to the field containing the Japanese word or expression.
-- **Reading Field** to its pronunciation field.
-- **Sentence Field** optionally, to the field containing the source sentence.
+<span id="add-or-update-a-notetype-mapping"></span>
+Open **Settings → Anki** and select **Edit** beside a note type.
 
-Click **Add** to save the mapping; it appears under **Current Notetypes**, where you can edit or delete it later. Finish with **Save Settings**.
+- **Term** and **Reading** identify words already in Anki.
+- **Sentence** recognizes sentences you've already mined.
+- **Sentence audio** and **Picture** receive media from local videos.
 
-Yomine fetches a sample note and guesses the fields — check them before saving.
+Check the sample values, then **Save Settings**. Map the note type used by your Yomitan card format for local media; it may differ from the types holding your existing vocabulary.
 
-The optional sentence field powers mined-sentence markers. If you map it, Yomine can show a check mark when the exact displayed sentence already exists in one of your Anki notes.
+## Comprehension credit
 
-## Known interval threshold
+<span id="adjust-comprehension-credit"></span>
+<span id="change-when-a-card-counts-as-known"></span>
+**Review interval for full credit** defaults to 30 days. Shorter intervals get partial credit in comprehension estimates.
 
-The **Known Interval Threshold** setting (default 30 days) controls when a card counts as known. Cards with a review interval greater than or equal to the threshold are treated as known for filtering and comprehension estimates.
+Changing it affects comprehension and knowledge markings. Confirmed Anki word matches are filtered independently of maturity.
 
-A lower value makes Yomine hide more words. A higher value keeps young cards visible longer.
+<Disclosure id="connect-anki" title="Connection address, port, or authentication" variant="info">
 
-## One-click mining with Yomitan
+In **Settings → Anki**, select **Configure** beside Anki. Enter the host without a URL or port, set the port separately, and add a key under **Authentication** if required.
 
-**Requires:** Anki + Yomitan connected.
+Use `localhost` for this computer. AnkiConnect normally uses `8765`; Tsunagi uses `7777` unless it took over another port. **Test connection** checks entered values. **Save Settings** applies them.
 
-One-click mining is optional. Yomine shows a `+` button beside unmined terms in the results table.
+If Tsunagi reports missing permissions, adjust the displayed app's role in its settings and test again.
 
-When you click `+`, Yomine:
+</Disclosure>
 
-1. Asks Yomitan to render the term using your Yomitan card format.
-2. Sends the rendered fields to Anki through AnkiConnect.
-3. Includes the displayed sentence as context.
-4. Marks the term and sentence as mined in the table.
+<Disclosure id="enable-one-click-mining-with-yomitan" title="Yomitan definitions or card formats aren't available" variant="troubleshooting">
 
-If asbplayer is connected and the sentence has a timestamp, Yomine uses the asbplayer path so audio or screenshot enrichment can attach to the new card. Otherwise it creates the note directly.
+Follow [Yomitan setup](/getting-started/connect/#connect-yomitan). If the API test passes but a word has no definition, check the term dictionaries enabled in Yomitan. Yomine's frequency dictionaries provide ranks, rather than definitions.
 
-Configure the Yomitan API URL in **Settings → Anki**. The default is `http://127.0.0.1:19633`.
+If a card format is missing, check that it's a **term** format in the active Yomitan profile.
 
-## Refresh after Anki changes
+</Disclosure>
 
-After changing note types, fields, decks, or review history in Anki, refresh Yomine's data:
+<Disclosure id="refresh-after-anki-changes" title="I changed note types, fields, or review history" variant="info">
 
-1. **Keep Anki open.**
-2. **Open Settings → Anki.**
-3. **Refresh Notetypes** under **Add Notetype** if field mappings changed.
-4. **Click Save Settings.**
-5. **Select the 🔄 refresh button** (or press <kbd>F5</kbd> / <kbd>Ctrl</kbd>/<kbd>Command</kbd> + <kbd>R</kbd>) to reload the current table.
+Keep Anki open. Refresh the note type list if fields changed, check mappings, save, and refresh the loaded table with **F5** or **🔄**.
 
-If Anki does not connect, see [Troubleshooting](../../reference/troubleshooting/#anki-does-not-connect).
+Removing a Yomine mapping keeps your Anki notes.
+
+</Disclosure>

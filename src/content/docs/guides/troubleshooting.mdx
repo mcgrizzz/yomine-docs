@@ -1,0 +1,172 @@
+---
+title: "Troubleshooting"
+description: "Choose a symptom and find the next thing to check."
+tableOfContents: false
+prev: false
+next: false
+---
+
+import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+import NextStep from '../../../components/NextStep.astro';
+import Disclosure from '../../../components/Disclosure.astro';
+import LinkedSections from '../../../components/LinkedSections.astro';
+
+
+<LinkedSections />
+
+Choose the symptom you see.
+
+## Opening a source
+
+<Disclosure id="language-tools-do-not-finish-loading" title="Language tools are stuck loading" variant="troubleshooting">
+
+First-run setup needs internet access. Keep Yomine open, check the connection, and restart to retry. If it fails again, include the displayed error in a bug report.
+
+</Disclosure>
+
+<Disclosure id="no-terms-appear-after-loading-content" title="The vocabulary table is empty" variant="troubleshooting">
+
+Yomine hides words already found in Anki. If you know most of the source, a short or empty list is expected; try material with new vocabulary.
+
+Otherwise clear search and relax POS, JLPT, frequency, and ignore filters. For EPUB, select a chapter; for video, choose Japanese dialogue subtitles.
+
+</Disclosure>
+
+<Disclosure id="a-subtitle-file-will-not-open" title="My subtitle file won't open" variant="troubleshooting">
+
+Use a readable SRT, ASS, or SSA file and extract it from any archive first. If another app opens it, report its encoding and a small sample. [Supported formats](/reference/formats/).
+
+</Disclosure>
+
+<Disclosure id="a-video-has-no-usable-japanese-subtitles" title="No usable Japanese subtitles were found" variant="troubleshooting">
+
+Use an external SRT, ASS, or SSA with the video's name, or an embedded text track. Choose dialogue rather than signs/songs. Image-based subtitles need conversion to text; Yomine does not transcribe audio.
+
+</Disclosure>
+
+<Disclosure id="setup-checklist-stays-incomplete" title="The setup banner stays visible" variant="troubleshooting">
+
+The banner needs a frequency dictionary and an Anki note type mapping. You can extract vocabulary before Anki setup is finished. For mining, [finish connecting the apps](/getting-started/connect/).
+
+</Disclosure>
+
+## Connections & media
+
+<Disclosure id="anki-does-not-connect" title="Anki won't connect" variant="troubleshooting">
+
+Open **Settings → Anki → Configure → Test connection**, then use the reported failure:
+
+- **Cannot reach Anki:** keep Anki open with a collection loaded. Restart it if you just installed the add-on. If you changed its host or port, use the same values in Yomine.
+- **API key rejected:** enter the add-on's key under **Authentication**.
+- **Missing permissions:** in Tsunagi, change the role for the app named in the message to allow the listed features.
+
+Test again after the change, then **Save Settings**. Keep the default connection settings unless your add-on uses a custom address or key.
+
+</Disclosure>
+
+<Disclosure id="yomitan-does-not-connect" title="Yomitan won't connect" variant="troubleshooting">
+
+Run **General → Enable Yomitan API → More… → Test** in Yomitan first. If that fails, follow the [yomitan-api installation guide](https://github.com/yomidevs/yomitan-api#installation).
+
+If it passes, keep that browser profile open. Yomine uses the default API address automatically. Only change Yomine's address under **Settings → Anki → Configure** if you changed the API server's address.
+
+</Disclosure>
+
+<Disclosure id="ffmpeg-is-not-found" title="ffmpeg isn't found" variant="troubleshooting">
+
+If you just configured ffmpeg, save the path and reopen the video. **Configure** needs the executable itself, rather than its folder.
+
+For initial setup, follow [the ffmpeg step](/guides/local-media/#prepare-ffmpeg).
+
+</Disclosure>
+
+<Disclosure id="a-card-has-no-audio-or-screenshot" title="A card has no audio or screenshot" variant="troubleshooting">
+
+For **Local**, check the paired video, timestamps, ffmpeg, and the target note type's **Sentence audio** and **Picture** mappings. For **asbplayer**, make the loaded video active. Use **Retry media** for an existing batch note. [Recover a batch](/guides/batch-recovery/).
+
+</Disclosure>
+
+<Disclosure id="asbplayer-stays-yellow" title="asbplayer stays yellow" variant="troubleshooting">
+
+Check that its WebSocket client is enabled and uses Yomine's port, normally `8766`. Yellow also warns when the loaded video is in a background tab—return to it before recording.
+
+</Disclosure>
+
+<Disclosure id="load-from-asbplayer-is-disabled" title="Load from asbplayer is disabled" variant="troubleshooting">
+
+Load a video and subtitles in asbplayer, enable its WebSocket client, and confirm Yomine reports a connection. Then retry.
+
+</Disclosure>
+
+<Disclosure id="timestamp-seeking-fails" title="A timestamp doesn't seek the video" variant="troubleshooting">
+
+Connect asbplayer or mpv and check that you loaded the matching video. TXT and EPUB have no timestamps. [Player setup](/guides/players/).
+
+</Disclosure>
+
+<Disclosure id="mpv-is-not-detected" title="mpv isn't detected" variant="troubleshooting">
+
+Launch it from Yomine's mpv menu and locate the executable if prompted. A manually launched player needs the [documented IPC endpoint](/guides/local-media/#start-mpv-yourself).
+
+</Disclosure>
+
+## Mining & results
+
+<Disclosure id="one-click-mining-is-unavailable" title="I can't mine a word" variant="troubleshooting">
+
+Confirm Anki and Yomitan are connected and a Yomitan term card format exists. Already-mined words cannot be queued again from the table. Queue a word to reveal the selection bar. Wait for any active batch or recording to finish.
+
+</Disclosure>
+
+<Disclosure id="one-click-mining-fails" title="Creating a card failed" variant="troubleshooting">
+
+Read the displayed error. Test both connections and check that Yomitan can define the word. Try another definition or sentence. After a timeout, check whether Anki created the note before trying again.
+
+</Disclosure>
+
+<Disclosure id="auto-mode-selects-no-cards" title="Auto mode picks nothing" variant="troubleshooting">
+
+Load a timestamped video and confirm Anki and Yomitan are ready. Relax filters or lower the score threshold. Already-mined words, missing definitions, and shared sentences can reduce the count. Search text does not limit picks.
+
+</Disclosure>
+
+<Disclosure id="a-batch-stopped-or-needs-review" title="A batch stopped or needs review" variant="troubleshooting">
+
+Open **Mining → Batches**. Use **Mine N cards** for notes not created, and **Retry media** for existing notes without recordings. Check unconfirmed notes in Anki first. [Batch recovery](/guides/batch-recovery/).
+
+</Disclosure>
+
+<Disclosure id="known-word-filtering-is-unavailable" title="Yomine doesn't recognize my Anki words" variant="troubleshooting">
+
+Test Anki, refresh note types, check Term and Reading against a sample note, save, and refresh the table. A working connection can still have incorrect mappings.
+
+</Disclosure>
+
+<Disclosure id="frequency-ranking-looks-wrong" title="Frequency ranking looks wrong" variant="troubleshooting">
+
+Check enabled dictionaries and weights in **Mining → Frequency Dictionaries**, then refresh. Include unranked terms if you want words absent from the dictionaries.
+
+</Disclosure>
+
+<Disclosure id="changes-are-not-reflected-in-the-table" title="My changes don't appear" variant="troubleshooting">
+
+Save settings and refresh with **F5** or **🔄**. Text Filters uses **Save & Apply** to reprocess the source. Reopen it if needed.
+
+</Disclosure>
+
+## Installation & updates
+
+<Disclosure id="a-download-is-not-shown" title="The download list is missing" variant="troubleshooting">
+
+The release lookup may be unavailable. [Open the GitHub release page](https://github.com/mcgrizzz/Yomine/releases/latest) for all installers.
+
+</Disclosure>
+
+<Disclosure id="updates-do-not-install-in-app" title="An update won't install" variant="troubleshooting">
+
+Use **Settings → About Yomine → Check for updates**. If direct installation is unavailable, download the latest installer from the release page.
+
+</Disclosure>
+
+<span id="report-a-bug"></span>
+**Still stuck?** [Open an issue](https://github.com/mcgrizzz/Yomine/issues/new) with your app version, OS, source type, and error message. Include a small reproducible sample if possible; remove keys and personal details.

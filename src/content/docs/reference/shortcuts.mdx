@@ -1,29 +1,20 @@
 ---
-title: Keyboard and mouse shortcuts
-description: Shortcuts available in Yomine.
+title: Keyboard and pointer shortcuts
+description: Reference Yomine's refresh, definition, ignore, selection, and navigation shortcuts.
 sidebar:
-  order: 2
+  order: 5
 ---
 
-import { Aside } from '@astrojs/starlight/components';
-import { Kbd, KbdPicker } from 'starlight-kbd/components';
+| Action | Windows/Linux | macOS |
+| --- | --- | --- |
+| Reapply ignore, Anki, dictionary, and filter state | <kbd>F5</kbd> or <kbd>Ctrl</kbd> + <kbd>R</kbd> | <kbd>F5</kbd> or <kbd>Command</kbd> + <kbd>R</kbd> |
+| Toggle a term in the ignore list | <kbd>Ctrl</kbd>-click | <kbd>Command</kbd>-click |
+| Open a term's context menu | Right-click | Control-click or right-click |
+| Preview a definition | Hold <kbd>Shift</kbd> while hovering | Hold <kbd>Shift</kbd> while hovering |
+| Add or remove a word from the mining queue | Select its row or checkbox | Select its row or checkbox |
+| Select or clear all eligible terms | Use the table-header checkbox | Use the table-header checkbox |
+| Combine JLPT levels | <kbd>Ctrl</kbd>-click a chip | <kbd>Command</kbd>-click a chip |
+| Select a JLPT range | <kbd>Shift</kbd>-click a chip | <kbd>Shift</kbd>-click a chip |
+| Close a menu or dialog | <kbd>Esc</kbd> | <kbd>Esc</kbd> |
 
-<Aside type="tip" title="Select your operating system">
-  <KbdPicker />
-</Aside>
-
-| Action | Shortcut |
-| --- | --- |
-| Reapply the ignore-list and Anki filters | <Kbd mac="Command+R" windows="Ctrl+R" linux="Ctrl+R" /> or <Kbd mac="F5" windows="F5" linux="F5" /> |
-| Add or remove a term from the ignore list | <Kbd mac="Command+Left Click" windows="Ctrl+Left Click" linux="Ctrl+Left Click" /> |
-| Open the ignore action menu | Right-click a term |
-| Preview a definition | Hold <Kbd mac="Shift" windows="Shift" linux="Shift" /> while hovering a term or any word in an example sentence |
-| Select or deselect a term for batch mining | Click a term row, or its checkbox |
-| Select or clear every term | The checkbox in the table header |
-| Combine JLPT levels in the filter | <Kbd mac="Command+Left Click" windows="Ctrl+Left Click" linux="Ctrl+Left Click" /> a JLPT chip |
-| Select a range of JLPT levels | <Kbd mac="Shift+Left Click" windows="Shift+Left Click" linux="Shift+Left Click" /> a JLPT chip |
-| Close an open menu or dialog | <Kbd mac="Escape" windows="Escape" linux="Escape" /> |
-
-On macOS, Control-click opens the context menu; use Command-click for the direct ignore toggle.
-
-Term selection, the batch-mining bar, and the definition preview require Anki and Yomitan to be connected.
+Definition lookup and mining actions require Yomitan. Card creation and batch mining also require Anki. Local card media requires a paired timestamped video, ffmpeg, and media field mappings. Configure popover scale under **Appearance → Appearance Settings**.

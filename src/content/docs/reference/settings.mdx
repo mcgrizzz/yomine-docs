@@ -1,0 +1,74 @@
+---
+title: Settings and defaults
+description: Connection addresses, local media defaults, auto mode limits, and saved profile settings.
+---
+
+import DocsVersionNotice from '../../../components/DocsVersionNotice.astro';
+
+<DocsVersionNotice />
+
+## Anki
+
+| Setting | Default | Effect |
+| --- | --- | --- |
+| Host / IP | `localhost` | Computer running Anki; enter a hostname or IP without a URL or port |
+| Port | `8765` | Tsunagi or AnkiConnect endpoint |
+| Authentication key | Empty | Optional integration credentials |
+| Note type mappings | None | Term, Reading, optional Sentence, and local media destination fields |
+| Review interval for full credit | 30 days | Matching cards meeting this interval receive full comprehension credit; shorter intervals receive partial credit |
+| Yomitan URL | `http://127.0.0.1:19633` | Definitions and card rendering API |
+
+**Test connection** checks the entered values; **Save Settings** applies them. [Configure Anki and Yomitan](/guides/anki/) describes mapping and permissions.
+
+## Local Media
+
+| Setting | Default | Effect |
+| --- | --- | --- |
+| ffmpeg path | Automatic detection | Use Configure to choose another executable |
+| Sentence audio | MP3 | Format of locally cut audio |
+| Screenshot | JPEG | Format of locally extracted images |
+| Start padding | 0 ms | Extra audio before the subtitle |
+| End padding | 500 ms | Extra audio after the subtitle |
+| Image size | Original | Width/height limits reduce screenshot dimensions when configured |
+
+Media settings affect future mining, not existing notes. The target note type also needs sentence audio and picture fields. [Mine local videos](/guides/local-media/).
+
+## WebSocket Server and players
+
+| Setting | Default | Effect |
+| --- | --- | --- |
+| Server Port | `8766` | asbplayer's WebSocket client connects to this port |
+| Poll interval | 3 seconds | Checks bound media and active tabs |
+| Follow new videos | Off | Loads newly detected subtitle-bearing media |
+| Follow active tab | On | Switches to the active subtitle-bearing tab |
+| mpv path | `mpv` | Command/executable used to launch the player |
+
+The mpv IPC endpoint is `/tmp/mpv-socket` on macOS/Linux and `\\.\pipe\tmp\mpv-socket` on Windows. [Connect a player](/guides/players/).
+
+## Auto Mode
+
+| Setting | Default | Effect |
+| --- | --- | --- |
+| Active mode | Off | Off, Review, or Mine; choose beside the source title |
+| Stopping condition | Fixed count | Alternative is Score threshold |
+| Fixed count | 10 | Maximum picks per video |
+| Score threshold | 80 | Minimum score when threshold mode is selected |
+| Threshold-mode card cap | 40 | Optional limit; No cap removes it |
+
+Word-type and JLPT points are configurable. Saved automatic mode restores as Review at startup, including when the previous mode was Mine. [Use auto mode](/guides/auto-mode/).
+
+## Appearance and table layout
+
+Use **Appearance → Themes** to choose or edit a theme. **Appearance → Appearance Settings** adjusts UI scale, definition scale, Japanese font, and knowledge marking. Scales default to 100%; Japanese text defaults to sans-serif and knowledge underlines initially show every state.
+
+Right-click the results header and select **Edit columns…** to reorder or hide columns. The Term column remains visible. Hiding JLPT also hides its per-term level tag.
+
+## Dictionaries and text filters
+
+New frequency dictionary settings default to enabled with weight `1.0`. Refresh the table after dictionary changes. Text Filters apply regex replacements before analysis; test a sample and use **Save & Apply** to reprocess a loaded source.
+
+## Profiles and persisted data
+
+Profiles separate settings, ignore lists, and mined history. Frequency dictionaries are shared. Switching profiles restarts Yomine and loses the loaded file and queued work. [Use profiles](/guides/profiles/).
+
+Use **File → Open Data Folder** to locate local data. Close Yomine before backing up or restoring the directory. Back up Anki separately.

@@ -1,58 +1,69 @@
 # Contributing to the Yomine docs
 
-Yomine changes quickly, so documentation should change with the app. Treat incorrect docs as a bug: report it, fix it with the related code change, or leave a clear note about what needs verification.
+Yomine changes quickly, so documentation should change with the app. Treat incorrect documentation as a product bug and update it with the related user-facing change whenever practical.
 
-## Report a docs issue
+## Audience
 
-Open a GitHub issue when you find:
+Assume readers understand Anki and the idea of vocabulary mining. They may know Yomitan, asbplayer, or mpv, but the docs must explain what Yomine expects from each integration.
 
-- Instructions that no longer match the app.
-- Missing setup steps for Anki, Yomitan, asbplayer, mpv, dictionaries, or mining.
-- Unclear wording, labels, or screenshots.
-- Broken links or missing pages.
-- A common workflow that should have an example.
+Do not turn the Yomine docs into general Anki or Yomitan manuals. Link to the authoritative project when a prerequisite needs installation or general configuration.
 
-Include the Yomine version, operating system, and the exact page or section that needs work.
+## Choose one documentation type
 
-## Capture screenshots and recordings
+Every page must have one primary job:
 
-Screenshots should show one idea at a time. Prefer PNG or WebP, crop to the Yomine window, and avoid personal deck names, media titles, browser tabs, or file paths when possible.
+- **Tutorial:** lead a learner to a successful outcome. Make choices for them and avoid optional branches until success.
+- **How-to guide:** help a capable user complete one specific task or fix one symptom.
+- **Explanation:** clarify how or why the system behaves as it does. Do not embed a setup procedure.
+- **Reference:** provide complete, structured facts for lookup. Do not teach a workflow.
 
-Recordings should be short. Prefer MP4 or WebM, keep them around 10–20 seconds, and show the complete interaction without unrelated setup.
-
-Visuals still needed:
-
-1. First-run setup banner with the setup checklist open.
-2. **File** menu open, including **About Yomine**.
-3. **About Yomine** dialog showing the version and update controls.
-4. **Settings → Anki** with notetype mappings and the Yomitan URL/status visible.
-5. Results table with `+` mine buttons and at least one mined check mark.
-6. Sentence row with timestamp seek controls and knowledge underlines.
-7. **Settings → Appearance** showing sentence marking and underline toggles.
-8. **Mining → Frequency Dictionaries** dialog.
-9. **Settings → WebSocket Server** showing asbplayer and mpv status.
-10. A short one-click mining recording from `+` button to mined check mark.
+The home page may route among all four needs. Other pages should not mix them merely because their subjects are related.
 
 ## Writing standards
 
-Use these rules when editing docs:
+- Lead with the reader's outcome, symptom, or question.
+- Use exact UI labels such as **Settings → Anki**. Trace action handlers in the current app before describing a workflow; existing docs and screenshots can be stale.
+- Use numbered lists only for sequences; use bullets for choices and tables for mappings.
+- Start steps with a bold imperative phrase that can be skimmed alone.
+- Put defaults, ports, URLs, and formats in tables or clearly labeled lines.
+- Keep information needed to finish a step visible beside that step.
+- Use `MenuPath` for app and menu navigation, and `Checkpoint` for an observable stopping point. Replace prose with these landmarks rather than saying the same thing twice.
+- Place screenshots beside the action they explain. Prefer a focused capture of the relevant controls over a whole settings window.
+- Start the first-card flow with the reader's own content. Mining uses one queue flow for one or several cards.
+- Check onboarding from both a fresh setup and an existing mining setup. Explain prerequisites before settings that depend on them.
+- Give external setup links a clear stopping point and return step. After a first card, offer source choices equally; keep automation and recovery optional.
+- Keep task paragraphs short and avoid repeating a heading in its first sentence.
+- Keep source guides to the source's setup and loading steps, with a short mining prompt. Avoid repeating the full first-card tutorial or adding routine follow-up sections.
+- Maintain one canonical procedure and link to it from other guides.
+- A disclosure should answer a different question, not repeat the steps above it. Use `Disclosure` with `variant="troubleshooting"` for problems (amber warning icon), or its default information style for optional details.
+- Link to other tools' installation guides instead of copying their instructions.
+- Describe what Yomine detects or fills automatically; only ask readers to configure what needs their input.
+- Use a concrete note type and sample values when explaining field mappings. Let screenshots carry visible field names; use the text for decisions and actions.
+- Try tutorial files with an existing Anki collection as well as an empty one. A sample should not promise a fixed list of unknown words.
+- Links described as downloads should download the file.
+- Prefer version-independent filenames unless a specific release is the subject.
+- End procedures with an observable success state or the relevant troubleshooting section.
 
-- Start with the user's workflow or the symptom they see. Explain buttons and menus only when they help finish the task or recover from a failure.
-- Put prerequisite concepts first. Install and setup pages should come before mining workflows.
-- Keep pages skimmable. Use descriptive headings, short paragraphs, and task-focused lists.
-- Use the app's exact UI labels, including menu paths like **Settings → Anki**.
-- Repeat important setup constraints where users need them. For example, Anki must be open anywhere AnkiConnect behavior is explained.
-- Avoid duplicating full procedures across pages. Link to the canonical page when a workflow needs more detail.
-- Prefer version-agnostic filenames such as `Yomine_…_x64-setup.exe` unless a specific release is the point.
-- Mark partial coverage clearly. If a page covers only the common path, say so near the top.
+## Screenshots and recordings
+
+- Show one idea at a time and crop to the Yomine window.
+- Remove personal deck names, media titles, browser tabs, and file paths.
+- Prefer PNG or WebP screenshots.
+- Keep recordings around 10–20 seconds and provide controls plus a written equivalent.
+- Avoid autoplay. Respect readers who reduce or disable motion.
+- Capture the current app and show the state the reader is trying to reach. Update visuals whenever labels, layout, or visible state changes.
 
 ## Maintenance checklist
 
-When Yomine changes, update docs in the same change set when practical:
+1. Review the source mapping in `DOCS_SYNC.md`.
+2. Update the canonical how-to or tutorial for changed behavior.
+3. Update explanation only when the mental model changed.
+4. Update reference for labels, controls, defaults, formats, or states.
+5. Add or revise troubleshooting when the failure surface changed.
+6. Preserve old routes with an intent-relevant redirect.
+7. Replace stale screenshots or recordings.
+8. Run the production build and verify internal links.
 
-1. Check changed UI labels, menus, settings, and release assets.
-2. Update the workflow page that teaches the successful path.
-3. Update the Troubleshooting page if the change creates, removes, or renames a failure state.
-4. Update reference pages only if labels, controls, or supported formats changed.
-5. Add or replace screenshots when the visible UI changes.
-6. Run the docs build before publishing.
+## Report a docs issue
+
+Open an issue at <https://github.com/mcgrizzz/Yomine/issues> with the Yomine version, operating system, page or section, and the expected behavior.

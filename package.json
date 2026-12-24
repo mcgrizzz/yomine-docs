@@ -6,6 +6,7 @@
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
+    "check:docs": "astro build && node scripts/check-doc-links.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },

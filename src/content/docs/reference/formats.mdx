@@ -1,0 +1,38 @@
+---
+title: Supported formats
+description: Supported Japanese text, subtitles, video inputs, and frequency dictionary outputs.
+---
+
+import DocsVersionNotice from '../../../components/DocsVersionNotice.astro';
+
+<DocsVersionNotice />
+
+## Source files
+
+| Extension | Type | Timestamps | Notes |
+| --- | --- | --- | --- |
+| `.srt` | SubRip subtitles | Yes | Sentence navigation, video seeking, and media mining when paired with a video |
+| `.ass`, `.ssa` | SubStation Alpha subtitles | Yes | Formatting is removed before analysis |
+| `.txt` | Plain text | No | Japanese vocabulary and sentence extraction |
+| `.epub` | EPUB book | No | Choose chapters or parts before loading |
+| `.mkv`, `.mp4`, `.avi`, `.webm`, `.mov`, `.m4v`, `.ts` | Local video | From subtitles | Requires ffmpeg and suitable external or embedded text subtitles |
+
+Extensions are matched without regard to letter case. Yomine analyzes text subtitles, not spoken audio. A video without usable subtitles does not produce a transcription.
+
+## Local video subtitles
+
+External subtitles use SRT, ASS, or SSA and a matching video name, such as `episode01.mkv` with `episode01.srt` or `episode01.ja.ass`. Japanese and untagged subtitle tracks are candidates. Embedded text tracks can be extracted with ffmpeg; image-based tracks need conversion to text first.
+
+When several tracks are available, choose the intended dialogue track beside the source title. See [Mine local videos](/guides/local-media/).
+
+## Frequency dictionaries
+
+Yomine imports Yomitan-compatible frequency dictionary ZIP archives. These provide ranking values, not definitions for the Shift-hover popover. [Manage frequency dictionaries](/guides/frequency-dictionaries/).
+
+## Frequency Analyzer output
+
+The analyzer can export a Yomitan-compatible frequency ZIP, CSV, or both. See [Frequency Analyzer](/guides/frequency-analyzer/) for collection analysis and export.
+
+## Player and card media
+
+mpv playback depends on the installed mpv build; asbplayer playback depends on its browser and media support. Local card audio and screenshots are produced by ffmpeg separately from playback. Configure output formats, padding, and image dimensions under **Settings → Local Media**.

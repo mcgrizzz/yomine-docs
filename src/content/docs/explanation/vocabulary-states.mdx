@@ -1,0 +1,44 @@
+---
+title: Vocabulary and sentence states
+description: Understand known, mined, ignored, and unknown-frequency terms and the sentence comprehension estimate.
+sidebar:
+  order: 2
+---
+
+Yomine combines several independent signals. A term can be common but unknown, mined but not mature, or ignored even though it exists in Anki.
+
+## Anki knowledge states
+
+![A sentence with color-coded knowledge underlines marking vocabulary states term by term.](../../../assets/knowledge-underlines.png)
+
+Sentence knowledge markings use the comprehension credit assigned to matched vocabulary:
+
+- **Unknown:** no matching mapped card was found.
+- **New:** a matching card exists but has not developed a review interval.
+- **Young:** the interval is below the full-credit interval.
+- **Mature:** the interval meets or exceeds the full-credit setting.
+
+**Review interval for full credit**, under **Settings → Anki → Comprehension estimate**, defaults to 30 days. Shorter review intervals receive partial comprehension credit. Ignored terms can also receive full credit because you have explicitly excluded them.
+
+Confirmed matches to mapped Anki vocabulary are filtered from the mining table regardless of review interval. Maturity describes comprehension credit; it does not control whether an existing word is offered for mining. Possible matches remain separate so you can inspect uncertain spellings or readings.
+
+## Mined terms and sentences
+
+A mined marker can come from two places:
+
+- A mapped Anki note already contains the term.
+- Yomine created the note during the current session.
+
+When a Sentence field is mapped, Yomine can also mark the exact displayed sentence. Term-level and sentence-level matches are related but not identical: the same term can exist in Anki while a particular sentence remains unmined.
+
+## Ignored terms
+
+The ignore list is a Yomine preference, not an Anki state. It removes noise or unwanted terms from future table refreshes without changing Anki or dictionary data.
+
+## Unknown frequency
+
+A term has unknown frequency when none of the enabled dictionaries provides a value. This does not mean the term is unknown to Anki or invalid Japanese. Use the `?` filter based on whether unmatched vocabulary is useful to your task.
+
+## Comprehension estimates
+
+Sentence comprehension is estimated from the Anki states of recognized terms. It is a prioritization aid, not a language test score. The estimate becomes less meaningful when notetypes are unmapped, mappings are incomplete, or the source contains vocabulary outside the enabled analysis data.

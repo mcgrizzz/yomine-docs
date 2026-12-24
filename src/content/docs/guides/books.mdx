@@ -1,0 +1,43 @@
+---
+title: "Mine a book"
+description: "Choose EPUB chapters or a text excerpt, then make cards from its sentences."
+tableOfContents: false
+prev: false
+next: false
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import MenuPath from '../../../components/MenuPath.astro';
+import Checkpoint from '../../../components/Checkpoint.astro';
+import LinkedSections from '../../../components/LinkedSections.astro';
+
+<LinkedSections />
+
+<div class="source-quickstart">
+
+[Connect your setup](/getting-started/connect/) first. EPUB and TXT make text cards.
+
+<Steps>
+
+1. **Drop your book or text file onto Yomine.**
+
+   <span id="open-an-epub"></span>
+   <span id="open-plain-text"></span>
+
+   Or use the File menu:
+
+   <MenuPath app="Yomine" items={['File', 'Open File…']} />
+
+2. **For EPUB, choose your chapters.**
+
+   Select the chapters you want, then **Mine** to load their words into the table. TXT opens directly.
+
+</Steps>
+
+<span id="choose-cards-from-the-results"></span>
+<Checkpoint label="Ready to mine"><a href="/getting-started/first-card/#queue-and-mine">Queue a word, review it, then mine.</a></Checkpoint>
+
+<span id="after-your-first-card"></span>
+[No words showing?](/guides/troubleshooting/#no-terms-appear-after-loading-content) · [Select several words](/guides/mining/#mine-several-terms-at-once)
+
+</div>

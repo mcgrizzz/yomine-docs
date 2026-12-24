@@ -1,65 +1,74 @@
 ---
-title: Interface reference
-description: A quick map of Yomine's interface.
-sidebar:
-  order: 1
+title: Interface and menus
+description: Find source loading, mining, appearance, integration, and status controls.
 ---
 
-## Top bar
+import DocsVersionNotice from '../../../components/DocsVersionNotice.astro';
 
-The sun/moon button changes the color theme. The **字** button switches between sans-serif and serif Japanese text.
+<DocsVersionNotice />
 
-Once a file is loaded, a **🔄** refresh button appears. It reapplies the ignore list and Anki filters, the same as pressing <kbd>F5</kbd> or <kbd>Ctrl</kbd>/<kbd>Command</kbd> + <kbd>R</kbd>. There is no Refresh menu item.
+## Top-bar controls
 
-When a newer release is available, an **⬆ vX.Y.Z available** button appears in the top bar. Click it to download and install the update, or to open the release page when an in-app update is not possible.
+| Control | Behavior |
+| --- | --- |
+| Sun or moon | Switches between light and dark themes |
+| **字** | Switches Japanese text between sans-serif and serif |
+| **🔄** | Refreshes the loaded table's ignore, Anki, dictionary, and filter state |
+| **Local / asbplayer** | Selects whether card media comes from a local video or the browser |
+| Update button | Installs an available update or opens its release page |
 
-### File
+**F5** and **Ctrl/Command + R** also refresh the loaded table. Mining must finish before changing media modes.
 
-- **Open New File** — loads a local subtitle or text file.
-- **Load from asbplayer…** — imports the active subtitle from asbplayer when an asbplayer client is connected.
-- **Open Data Folder** — opens Yomine's local data directory.
-- **About Yomine** — shows the installed version, GitHub links, release links, issue reporting, and update controls.
+## File menu
 
-### Mining
+- **Open File…** opens subtitles, TXT, EPUB, or videos. Selecting several videos creates a queue.
+- **Open Folder…** creates a queue from videos directly in a folder.
+- **Open Recent** reopens a recent source; **All Recent Files** shows the longer list.
+- **Load from asbplayer…** loads subtitles from connected browser media.
+- **Open Data Folder** opens Yomine's local data directory.
 
-- **Ignore List** — reviews ignored terms.
-- **Part of Speech Filters** — controls which term types are visible.
-- **Frequency Dictionaries** — opens dictionary install, remove, update, enable, and weight controls.
-- **Frequency Analyzer** — builds a frequency list from a folder of files.
+## Mining menu
 
-### Settings
+- **Ignore List** reviews saved ignored terms.
+- **Part of Speech Filters** controls visible word types.
+- **Text Filters** removes or replaces source text before analysis; use its sample test before saving.
+- **Frequency Dictionaries** installs, enables, and weights ranking sources.
+- **Auto Mode** configures automatic card selection and count/score limits.
+- **Batches** opens recorded batch summaries and the latest batch's recovery actions.
+- **Frequency Analyzer** builds frequency data from a collection of files.
 
-- **Anki** — configures AnkiConnect, notetype mappings, the known interval threshold, sentence field mapping, and the Yomitan API URL used for one-click mining.
-- **WebSocket Server** — sets the asbplayer WebSocket server port and the asbplayer poll interval.
-- **Appearance** — configures UI scale, the definition popover scale, sentence marking, and knowledge underlines.
-- **Setup Checklist** — opens the first-run setup checklist.
+## Appearance menu
+
+- **Themes** opens the theme selection/editor window.
+- **Appearance Settings** adjusts interface and definition scale, font, and knowledge marking.
+
+## Settings menu
+
+- **Anki** tests Anki/Yomitan connections, maps fields, and sets the comprehension interval.
+- **Local Media** configures ffmpeg, card audio, screenshots, and padding.
+- **WebSocket Server** configures asbplayer's port and polling.
+- **Profiles** manages separate settings, ignore lists, and mined history.
+- **Setup Checklist** reports language tools, dictionaries, connections, and media readiness.
+- **About Yomine** shows the version, project links, issue reporting, and update controls.
+
+## Source controls
+
+The loaded source can show a subtitle-track selector, **Pair video…**, video queue navigation, and auto mode controls. **Select picks** selects suggested vocabulary without enabling automatic mining. **Review N picks** reopens a pending auto review.
+
+See [results controls](/reference/results/), [local video mining](/guides/local-media/), and [auto mode](/guides/auto-mode/).
 
 ## Status indicators
 
-The connection indicators show whether Anki, asbplayer, mpv, and Yomitan are reachable. Yellow generally means configuration exists but the external app is not currently connected. Green means Yomine can communicate with it.
+| State | Meaning |
+| --- | --- |
+| Green circle | Integration is reachable |
+| Yellow triangle | Integration needs attention, such as asbplayer waiting for a client or the loaded video being in a background tab |
+| Red cross | A service error occurred; inspect the tooltip or connection details |
+| Half-filled circle | Starting, checking, or syncing |
+| Empty circle | Integration is unavailable or stopped |
 
-The asbplayer and mpv indicators also open menus — asbplayer for follow modes, mpv for launching a video (**Launch video in MPV…**). The player Yomine is currently using is highlighted as the active mode.
+asbplayer and mpv indicators open their menus. mpv provides playback and seeking; it is not the Local media readiness check. Confirm ffmpeg in **Settings → Local Media**.
 
-After you load a video from asbplayer, the asbplayer indicator turns yellow if that video is no longer asbplayer's active tab, because mined audio and screenshots are captured from the active tab.
+## Dialog behavior
 
-## Results table
-
-- **Selection checkbox** — appears on unmined rows when Anki and Yomitan are connected. Click a row or its checkbox to select it; the header checkbox selects all. Selecting terms shows a bar with a **Mine N** button for [batch mining](../../guides/watch-and-mine/#mine-several-at-once).
-- **Term** — the dictionary form and reading, with a JLPT-level tag when known. Ctrl-click or Cmd-click toggles the ignore list. Hold <kbd>Shift</kbd> while hovering to open a definition popover; each entry there has **+ Mine** and **Queue** buttons to mine or batch-select that specific definition (requires Yomitan).
-- **Sentence** — an example occurrence with navigation between occurrences. Hold <kbd>Shift</kbd> while hovering any word to look it up in a Yomitan definition popover.
-- **Frequency** — the weighted rank from enabled frequency dictionaries.
-- **POS** — the part of speech.
-- **Mine button** — appears as `+` when Anki is connected, Yomitan is reachable, and the term is not already mined.
-- **Mined marker** — appears as a check mark when the term or sentence is already in Anki, or was added during the current session.
-
-The filter bar above the table holds search, POS filters, a frequency range, and — when the content has JLPT-tagged terms — a **JLPT** row of level chips (see [Mining results](../../guides/mining-results/#search-and-filters)).
-
-Right-click the term-table header and choose **Edit columns…** to reorder or hide columns — drag to reorder, untick to hide, then **Done**. The **Term** column always stays visible, and hiding the **JLPT** column removes the per-term level tag.
-
-## Knowledge summary
-
-The summary card can show either Anki coverage or estimated knowledge. Click the card title to switch modes. JLPT and frequency bands appear when Yomine has enough Anki and frequency data for the loaded content.
-
-## Modals
-
-Most dialogs stage changes until you click **Save Settings** or the relevant action button. Closing or cancelling a settings dialog discards unsaved staged changes.
+Settings are generally staged until **Save Settings**. **Test connection** checks entered values without saving them. **Save & Apply** in Text Filters also reprocesses the loaded source. Switching profiles restarts Yomine and discards the loaded file and queued mining.

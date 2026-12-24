@@ -1,88 +1,13 @@
 ---
-title: Your first mining session
-description: Open subtitles, inspect unknown terms, and jump back to the video.
-sidebar:
-  order: 3
+title: Mine your first cards
+description: Mine your first cards with your own content.
+tableOfContents: false
+prev: false
+next: false
 ---
 
-import { Steps, Aside } from '@astrojs/starlight/components';
-import { Image } from 'astro:assets';
-import resultsTable from '../../../assets/results-table.png';
-import filterBar from '../../../assets/filter-bar.png';
-import termRow from '../../../assets/term-row.png';
-import welcomeScreen from '../../../assets/welcome-screen.png';
+import NextStep from '../../../components/NextStep.astro';
 
-## Open and assess
+Choose a video, book, or text you want to mine, then queue and review your first word.
 
-<Steps>
-
-1. **Open content.**
-
-   - Select **Open New File** on the welcome screen or under **File**.
-   - Drag a supported subtitle file into the window.
-   - Or choose **File → Load from asbplayer…** while asbplayer is connected.
-
-   **Supported formats:** SRT, ASS, and SSA subtitles.
-
-   <Image src={welcomeScreen} alt="The welcome screen: the Open New File button above the list of recently opened subtitle files." />
-
-2. **Review the header.**
-
-   The header shows how much of the file remains to mine.
-
-   <Image src={resultsTable} alt="A loaded subtitle file: the header with title, shown/known/total counts, comprehension estimate, and Anki coverage summary above the term table." />
-
-</Steps>
-
-## Filter and sort
-
-<Steps>
-
-3. **Narrow the table.**
-
-   <Image src={filterBar} alt="The filter bar: search box, POS selector, JLPT level chips, frequency range with the ? toggle, and the shown count." />
-
-   Enable `?` beside the range to retain terms with no frequency value. When the file has JLPT-tagged terms, a **JLPT** row of level chips also appears — click a level to focus on it.
-
-4. **Sort the results.**
-
-   Select the **Frequency** column to sort by the weighted frequency score. Select **Sentence** to sort chronologically, by occurrence count, or by estimated comprehension; use its mode chip to cycle those choices.
-
-</Steps>
-
-## Mine and clean up
-
-<Steps>
-
-5. **Inspect a term in context.**
-
-   Move between occurrences, then use the timestamp control to seek the connected asbplayer or mpv video.
-
-6. **Mine a term.**
-
-   **Requires:** Anki + Yomitan connected.
-
-   Unmined terms show a `+` button. Select the sentence occurrence you want to use, then click `+` to create an Anki card from that context.
-
-   <Image src={termRow} alt="A term row: selection checkbox, term with reading, JLPT tag, + mine button, example sentence with occurrence navigation and a timestamp, frequency, and part of speech." />
-
-   A check mark means the term is already mined or was added during the current session. To mine many at once, select rows and use the **Mine N** bar. See [Watch and mine](../../guides/watch-and-mine/#mine-a-card) for the full workflow.
-
-7. **Hide unwanted terms.**
-
-   Right-click a term and choose **Add to ignore list**, or hold <kbd>Ctrl</kbd>/<kbd>Command</kbd> while clicking it. The row stays greyed so you can undo immediately and disappears after the next refresh.
-
-   <video autoplay loop muted playsinline style="width: 100%; border-radius: 0.5rem;" aria-label="Ctrl-clicking a term greys its row; pressing F5 removes it from the table.">
-   	<source src="/clips/ignore-clip.webm?v=3" type="video/webm" />
-   	<source src="/clips/ignore-clip.mp4?v=3" type="video/mp4" />
-   </video>
-
-8. **Reapply knowledge and ignore filters.**
-
-   Select the **🔄** refresh button, press <kbd>F5</kbd>, or press <kbd>Ctrl</kbd>/<kbd>Command</kbd> + <kbd>R</kbd>. This refreshes the term list without reloading the file.
-
-</Steps>
-
-<Aside type="tip">
-Use **File → Open Data Folder** to inspect Yomine's persisted dictionaries and settings when troubleshooting. Avoid manually editing files while Yomine is running.
-</Aside>
+<NextStep href="/getting-started/first-card/" label="Mine your first cards" />

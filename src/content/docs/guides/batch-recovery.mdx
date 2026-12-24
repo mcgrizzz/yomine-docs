@@ -1,0 +1,56 @@
+---
+title: "Recover a batch"
+description: "Repair missing cards or media without recreating successful notes."
+tableOfContents: false
+prev: false
+next: false
+---
+
+import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+import NextStep from '../../../components/NextStep.astro';
+import Disclosure from '../../../components/Disclosure.astro';
+import LinkedSections from '../../../components/LinkedSections.astro';
+import Screenshot from '../../../components/Screenshot.astro';
+
+<LinkedSections />
+
+
+Open **Mining → Batches** and select the latest batch. A stopped run can contain successful cards as well as unfinished ones.
+
+## Choose the right action
+
+<span id="understand-the-outcome"></span>
+
+- **Not created:** fix the displayed error, then choose **Mine N cards**.
+- **Without audio or screenshot:** fix the media source, then choose **Retry media**. This updates the same notes.
+- **Need review:** Anki didn't confirm creation. Check whether each note exists before mining it again.
+
+**Created** and **Already in Anki** are finished outcomes. You don't need to create those cards again.
+
+## Retry the latest batch
+
+<Steps>
+
+1. Reconnect the app or media source that failed.
+2. Load the same source in the same mode. For asbplayer, make the intended video active.
+3. Use the matching action in the latest batch's summary and verify the result in Anki.
+
+</Steps>
+
+<Disclosure id="cancel-or-recover-after-an-interruption" title="I cancelled or restarted Yomine" variant="info">
+
+Cancellation stops between cards; work already in progress can finish. Check unconfirmed notes in Anki before retrying.
+
+If Yomine couldn't save batch history, resolve that error first. The history might not record every action Anki completed.
+
+</Disclosure>
+
+<Disclosure id="undo-a-batch" title="I want to undo the batch" variant="info">
+
+Choose **Undo batch…**, then read the confirmation before **Delete notes**.
+
+Undo deletes the notes recorded as created by this batch. It keeps media files and pre-existing duplicate notes. Unconfirmed notes need a separate check in Anki.
+
+</Disclosure>
+
+Only the current profile's newest batch can be retried or undone. Starting a new batch replaces that recovery opportunity; older summaries stay in history.

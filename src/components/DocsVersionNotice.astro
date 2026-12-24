@@ -1,0 +1,18 @@
+---
+import { Aside } from '@astrojs/starlight/components';
+import { getLatestRelease } from '../lib/githubRelease';
+
+const { tagName } = await getLatestRelease();
+const match = /^v?(\d+)\.(\d+)\.(\d+)$/.exec(tagName);
+const released = match && (Number(match[1]) > 0 || Number(match[2]) >= 8);
+---
+
+{!released && (
+  <Aside type="note" title="Documentation for Yomine 0.8">
+    These guides describe the 0.8 workflow.
+    {tagName
+      ? <> The latest published release at this site build was <strong>{tagName}</strong>; some controls require a newer build.</>
+      : <> The current release could not be checked.</>}
+    {' '}<a href="https://github.com/mcgrizzz/Yomine/releases/latest">Check available releases</a> if your menus differ.
+  </Aside>
+)}

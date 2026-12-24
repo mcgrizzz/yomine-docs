@@ -1,37 +1,67 @@
 ---
-title: Frequency analyzer
-description: Generate a frequency dictionary from your own subtitle collection.
-sidebar:
-  order: 6
+title: Build a frequency dictionary
+description: Find the most common words in your own collection.
+tableOfContents: false
+prev: false
+next: false
 ---
 
-import { Image } from 'astro:assets';
-import analyzerStart from '../../../assets/analyzer-start.png';
-import analyzerDuring from '../../../assets/analyzer-during.png';
+import { Steps } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextStep from '../../../components/NextStep.astro';
+import Disclosure from '../../../components/Disclosure.astro';
+import LinkedSections from '../../../components/LinkedSections.astro';
+import start from '../../../assets/analyzer-start.png';
+import progress from '../../../assets/analyzer-during.png';
 
-Open **Mining → Frequency Analyzer**.
+<LinkedSections />
 
-## Analyze a collection
+The **Frequency Analyzer** counts words in a collection of files. Export those counts as a dictionary you can use in Yomine or Yomitan.
 
-<Image src={analyzerStart} alt="The Frequency Analyzer with subtitle files added to the selection, the Balance corpus by source option, and the Start button." />
+<span id="analyze-a-collection"></span>
+<Steps>
 
-1. **Add files or a folder.** Folder selection discovers analyzable files below that folder.
-2. **Remove unwanted paths** from the selection.
-3. **Enable Balance corpus by source** (optional). This down-samples oversized sources so one collection does not dominate the ranking.
-4. **Start the analysis.** The progress view can be cancelled safely.
-5. **Inspect the result.** Switch between the top and bottom 250 terms to catch unexpected output before export.
+1. **Open Mining → Frequency Analyzer.**
 
-<Image src={analyzerDuring} alt="The Frequency Analyzer running, showing analysis progress with a cancel control." />
+   Add files or a folder. A folder includes supported files in its subfolders. Remove any paths you don't want counted.
 
-## Export
+   <Screenshot src={start} alt="Frequency Analyzer with five subtitle files selected." caption="Choose the collection your dictionary should represent." />
 
-Choose an output folder and complete the dictionary metadata:
+2. **Choose whether to balance by source, then start.**
 
-- Title
-- Author
-- Source URL
-- Revision prefix
+   Balancing reduces the contribution of oversized sources so one collection doesn't dominate.
 
-Select **Export as Yomitan ZIP**, **Export as CSV**, or both. **Pretty JSON output** makes generated JSON easier to inspect at the cost of a larger archive. **Exclude hapax** omits terms that appear only once in your collection.
+3. **Check the results.**
 
-The Yomitan ZIP can be imported under **Mining → Frequency Dictionaries** or into another application that accepts Yomitan frequency archives. Use **New Analysis** to clear the previous selection and result.
+   Look at the most and least common terms for unexpected parsing before you export.
+
+</Steps>
+
+## Export your dictionary
+
+<span id="export-the-result"></span>
+<Steps>
+
+1. **Choose an output folder and fill in the metadata.**
+
+   Give the dictionary a title, author, source URL, and revision prefix.
+
+2. **Choose Yomitan ZIP, CSV, or both.**
+
+   **Exclude hapax** leaves out words that appear only once. **Pretty JSON** makes the archive easier to inspect, but larger.
+
+3. **Export, then install the ZIP.**
+
+   Use **Mining → Frequency Dictionaries** in Yomine, or import it into Yomitan.
+
+</Steps>
+
+<Disclosure title="Stop or start over" variant="info">
+
+You can cancel from the progress view without replacing your existing result. **New Analysis** clears the previous files and results so you can choose a new collection.
+
+<Screenshot src={progress} alt="Frequency Analyzer processing the second of five subtitle files with progress and a Cancel button." />
+
+</Disclosure>
+
+<NextStep href="/guides/frequency-dictionaries/" label="Use your frequency dictionary" />

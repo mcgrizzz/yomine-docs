@@ -1,47 +1,29 @@
 ---
-import { LinkButton, Aside } from "@astrojs/starlight/components";
-import { getLatestRelease, type GitHubAsset } from "../lib/githubRelease";
-
-const { assets } = await getLatestRelease();
-
-const findAsset = (pattern: RegExp): GitHubAsset | undefined =>
-  assets.find((asset) => pattern.test(asset.name));
-
-const downloads = [
-  { label: "Windows (setup EXE)", asset: findAsset(/(?:setup|installer).*\.exe$/i) },
-  { label: "Windows (MSI)", asset: findAsset(/\.msi$/i) },
-  { label: "macOS (DMG)", asset: findAsset(/\.dmg$/i) },
-  { label: "Linux (AppImage)", asset: findAsset(/\.appimage$/i) },
-  { label: "Linux (DEB)", asset: findAsset(/\.deb$/i) },
-  { label: "Linux (RPM)", asset: findAsset(/\.rpm$/i) },
-].filter(
-  (entry): entry is { label: string; asset: GitHubAsset } =>
-    entry.asset !== undefined,
-);
-
-const releasesHref = "https://github.com/mcgrizzz/Yomine/releases";
+import { LinkButton } from '@astrojs/starlight/components';
+import { getLatestRelease } from '../lib/githubRelease';
+interface Props { platform?: 'windows' | 'macos' | 'linux'; }
+const { platform } = Astro.props;
+const { tagName, assets } = await getLatestRelease();
+const choices = [
+  { platform: 'windows', label: 'Download for Windows', pattern: /(?:setup|installer).*\.exe$/i, primary: true },
+  { platform: 'windows', label: 'MSI installer', pattern: /\.msi$/i, primary: false },
+  { platform: 'macos', label: 'Download for macOS', pattern: /\.dmg$/i, primary: true },
+  { platform: 'linux', label: 'AppImage', pattern: /\.appimage$/i, primary: true },
+  { platform: 'linux', label: 'DEB', pattern: /\.deb$/i, primary: false },
+  { platform: 'linux', label: 'RPM', pattern: /\.rpm$/i, primary: false },
+].filter(choice => !platform || choice.platform === platform);
+const downloads = choices.flatMap(choice => {
+  const asset = assets.find(asset => choice.pattern.test(asset.name));
+  return asset ? [{ ...choice, asset }] : [];
+});
 ---
-
-{
-  downloads.length > 0 ? (
-    <div class="mt-3 flex flex-wrap gap-1">
-      {downloads.map(({ label, asset }) => (
-        <LinkButton
-          href={asset.browser_download_url}
-          variant="secondary"
-          icon="download"
-          iconPlacement="start"
-          class="h-8 justify-center"
-        >
-          {label}
-        </LinkButton>
-      ))}
-    </div>
-  ) : (
-    <Aside type="caution" title="No compatible installer in the latest release">
-      The latest release does not include a direct installer for your platform.{" "}
-      <a href={releasesHref}>View all Yomine releases</a> and look for a
-      Windows setup EXE/MSI, macOS DMG, or Linux AppImage/DEB/RPM.
-    </Aside>
-  )
-}
+<div class="downloads">
+  {downloads.map(({ label, asset, primary }) => (
+    <LinkButton href={asset.browser_download_url} variant={primary ? 'primary' : 'secondary'} icon="download">{label}</LinkButton>
+  ))}
+</div>
+{downloads.length === 0 && <p class="fallback">{tagName ? 'No matching installer was found.' : 'The installer list could not be loaded.'} <a href="https://github.com/mcgrizzz/Yomine/releases/latest">Open the release page</a>.</p>}
+<style>
+  .downloads { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-block: 1.2rem 1.7rem; }
+  .fallback { color: var(--docs-muted); }
+</style>

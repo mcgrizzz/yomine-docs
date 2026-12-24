@@ -1,0 +1,22 @@
+---
+import SourcePaths from './SourcePaths.astro';
+---
+<SourcePaths heading="Yomine connected?" description="Choose what you want to watch or read." />
+<section class="quick-help" aria-labelledby="keep-going">
+  <h2 id="keep-going">Using Yomine?</h2>
+  <div>
+    <a href="/guides/auto-mode/">Let Yomine pick words <span aria-hidden="true">↗</span></a>
+    <a href="/guides/batch-recovery/">Recover a batch <span aria-hidden="true">↗</span></a>
+    <a href="/guides/troubleshooting/">Fix a problem <span aria-hidden="true">↗</span></a>
+    <a href="/reference/settings/">Look up a setting <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+<style>
+  .quick-help { margin-top: 2.8rem; padding-top: 1.7rem; border-top: 1px solid var(--docs-line); }
+  h2 { margin: 0; font-size: 1.2rem; color: var(--docs-ink); }
+  .quick-help > div { display: flex; flex-wrap: wrap; gap: 0.8rem 1.8rem; margin-top: 1rem; }
+  a { color: var(--docs-muted); font-size: 0.9rem; text-decoration: none; }
+  a:hover { color: var(--sl-color-accent); text-decoration: underline; }
+  span { margin-left: 0.3rem; }
+  @media (max-width: 40rem) { .quick-help > div { display: grid; grid-template-columns: 1fr; } }
+</style>

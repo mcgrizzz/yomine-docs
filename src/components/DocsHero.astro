@@ -1,0 +1,44 @@
+---
+import preview from '../assets/readme-hero.gif';
+import DefaultHero from '@astrojs/starlight/components/Hero.astro';
+const isHome = Astro.url.pathname === '/';
+---
+{isHome ? (<section class="docs-hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Learn from your own content</p>
+    <h1 id="_top">Find words<br />worth learning.</h1>
+    <p class="intro">Filter out words already in Anki. Find useful vocabulary in your videos and books, then mine it with the sentence it came from.</p>
+    <div class="hero-actions">
+      <a class="start" href="/getting-started/install/">I'm new to mining <span aria-hidden="true">→</span></a>
+      <a class="choose" href="/getting-started/connect/">Already mine cards? <span>Connect your setup →</span></a>
+    </div>
+  </div>
+  <figure class="app-preview">
+    <div class="window-bar"><span></span><span></span><span></span><small>Your words, in context</small></div>
+    <a href={preview.src} target="_blank" rel="noopener" aria-label="Open full-size Yomine screenshot">
+      <img src={preview.src} alt="Yomine vocabulary mining demonstration." width={preview.width} height={preview.height} loading="eager" decoding="async" />
+    </a>
+    <figcaption>Each word keeps the sentence it came from.</figcaption>
+  </figure>
+</section>) : <DefaultHero />}
+<style>
+  .docs-hero { display: grid; grid-template-columns: 1fr 1.25fr; align-items: center; gap: 3rem; padding: 2.5rem 0 3.5rem; }
+  .eyebrow { margin: 0 0 1rem; color: var(--sl-color-accent); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; }
+  h1 { margin: 0; color: var(--docs-ink); font-size: clamp(2.2rem, 3.8vw, 3.7rem); letter-spacing: -0.045em; line-height: 1.08; font-weight: 750; }
+  .intro { max-width: 38ch; margin: 1.4rem 0 0; color: var(--docs-muted); font-size: 1.08rem; line-height: 1.65; }
+  .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1.3rem; margin-top: 1.8rem; }
+  .start { display: inline-flex; gap: 1.6rem; align-items: center; padding: 0.8rem 1.1rem; border-radius: 0.4rem; background: var(--docs-action); color: white; font-weight: 650; text-decoration: none; }
+  .start:hover { background: var(--docs-action-hover); }
+  .choose { color: var(--docs-muted); text-decoration: none; font-size: 0.84rem; line-height: 1.6; }
+  .choose span { display: block; color: var(--docs-ink); font-weight: 600; }
+  .choose:hover span { text-decoration: underline; }
+  .app-preview { margin: 0; min-width: 0; }
+  .window-bar { display: flex; align-items: center; gap: 0.35rem; padding: 0.7rem 0.85rem; border: 1px solid var(--docs-line); border-bottom: 0; border-radius: 0.65rem 0.65rem 0 0; background: var(--docs-surface); }
+  .window-bar > span { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--docs-line); }
+  .window-bar small { margin-left: auto; color: var(--docs-muted); font-size: 0.7rem; }
+  .app-preview a { display: block; overflow: hidden; border-radius: 0 0 0.65rem 0.65rem; border: 1px solid var(--docs-line); box-shadow: 0 12px 30px -20px #17374166; cursor: zoom-in; }
+  .app-preview img { display: block; width: 100%; height: auto; }
+  figcaption { margin-top: 0.7rem; font-size: 0.83rem; color: var(--docs-muted); text-align: center; }
+  @media (max-width: 60rem) { .docs-hero { gap: 2rem; } h1 { font-size: 2.6rem; } }
+  @media (max-width: 48rem) { .docs-hero { grid-template-columns: 1fr; gap: 2rem; padding: 1rem 0 2.5rem; } h1 { font-size: clamp(2.4rem, 9vw, 3.2rem); } .intro { max-width: 45ch; } }
+</style>

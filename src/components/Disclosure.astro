@@ -1,0 +1,58 @@
+---
+interface Props {
+  title: string;
+  id?: string;
+  variant?: 'info' | 'troubleshooting';
+}
+const { title, id, variant = 'info' } = Astro.props;
+---
+<details id={id} class="doc-disclosure" data-variant={variant}>
+  <summary>
+    <svg class="kind-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      {variant === 'troubleshooting'
+        ? <><path d="m12 3 10 18H2L12 3Z" /><path d="M12 9v4m0 4h.01" /></>
+        : <><circle cx="12" cy="12" r="9" /><path d="M12 11v6m0-10h.01" /></>}
+    </svg>
+    <span>{title}</span>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+  </summary>
+  <div class="disclosure-content"><slot /></div>
+</details>
+<style>
+  .doc-disclosure[data-variant] {
+    --disclosure-accent: var(--sl-color-accent);
+    margin-block: 1rem;
+    padding: 0;
+    border: 1px solid var(--docs-line);
+    border-inline-start: 3px solid var(--disclosure-accent);
+    border-radius: 0.4rem;
+    background: var(--docs-surface);
+  }
+  .doc-disclosure[data-variant='troubleshooting'] {
+    --disclosure-accent: var(--docs-troubleshooting);
+    background: color-mix(in srgb, var(--disclosure-accent) 5%, var(--docs-surface));
+  }
+  .doc-disclosure + .doc-disclosure { margin-top: -0.5rem; }
+  .doc-disclosure[data-variant] summary {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 1rem;
+    color: var(--docs-ink);
+    list-style: none;
+    cursor: pointer;
+    font-weight: 650;
+    line-height: 1.5;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .doc-disclosure summary::before,
+  .doc-disclosure summary::after { content: none; display: none; }
+  summary:hover { background: color-mix(in srgb, var(--disclosure-accent) 5%, transparent); }
+  summary:focus-visible { outline: 2px solid var(--disclosure-accent); outline-offset: 3px; border-radius: 0.3rem; }
+  .kind-icon { width: 1.15rem; height: 1.15rem; flex-shrink: 0; color: var(--disclosure-accent); }
+  .chevron { width: 0.9rem; height: 0.9rem; margin-inline-start: auto; flex-shrink: 0; color: var(--docs-muted); }
+  .doc-disclosure[open] .chevron { transform: rotate(90deg); }
+  .doc-disclosure[data-variant] .disclosure-content { margin-top: 0; padding: 0 1rem 0.9rem; }
+  .disclosure-content :global(> :first-child) { margin-top: 0; }
+  .disclosure-content :global(> :last-child) { margin-bottom: 0; }
+</style>

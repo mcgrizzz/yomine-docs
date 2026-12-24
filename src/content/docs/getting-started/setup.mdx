@@ -1,68 +1,57 @@
 ---
-title: Complete setup
-description: Finish first-run setup for dictionaries, Anki, and media players.
-sidebar:
-  order: 2
+title: New to mining?
+description: Prepare Anki, Yomitan, and a Japanese card template before connecting Yomine.
+tableOfContents: false
+prev: false
+next: false
 ---
 
-import { Steps, Aside } from '@astrojs/starlight/components';
-import { Image } from 'astro:assets';
-import setupBanner from '../../../assets/setup-banner.png';
-import setupChecklist from '../../../assets/setup-checklist.png';
-import ankiSettings from '../../../assets/anki-settings.png';
+import MenuPath from '../../../components/MenuPath.astro';
+import Checkpoint from '../../../components/Checkpoint.astro';
+import NoteTypeChoices from '../../../components/NoteTypeChoices.astro';
+import { Steps } from '@astrojs/starlight/components';
+import NextStep from '../../../components/NextStep.astro';
 
-Yomine shows a setup banner until the required pieces are ready. Open the checklist from the banner to see what is missing and jump to the matching settings dialog.
+Mining means making flashcards from words you encounter while watching or reading. **Anki** stores those cards; **Yomitan** looks up words and fills in their definitions.
 
-<Image src={setupBanner} alt="The yellow Setup Incomplete banner under Yomine's top bar on first launch." />
-
-## Checklist
-
-<Image src={setupChecklist} alt="The setup checklist mid-setup: tokenizer and default dictionary installed, Anki, notetypes, player, and the optional Yomitan items still incomplete." />
-
-The tokenizer and default dictionary install themselves on first run. Each remaining item has an action button that opens the matching dialog: **Setup Anki**, **Configure WebSocket**, **Configure URL** for Yomitan, and **+ Install Dictionary** for the Frequency Dictionaries dialog.
-
-## Configure Anki
+Already making cards with Yomitan or asbplayer? [Connect your existing setup](/getting-started/connect/).
 
 <Steps>
 
-1. **Install the AnkiConnect add-on** in Anki, then restart Anki.
-2. **Keep Anki open** while using Yomine.
-3. **Open Settings → Anki** in Yomine.
-4. **Refresh Notetypes** under **Add Notetype** if the notetype list is empty or out of date.
-5. **Choose a notetype**, then map its **Term Field** and **Reading Field**.
-6. **Map a Sentence Field** (optional). This lets Yomine mark exact sentences that are already in your Anki notes.
-7. **Click Add** to save the mapping. It appears under **Current Notetypes**, where you can edit or delete it later.
-8. **Click Save Settings.**
+1. **Install Anki and an integration add-on.**
+
+   Install [Anki for your computer](https://apps.ankiweb.net/#downloads), then follow [Tsunagi's installation guide](https://github.com/mcgrizzz/Tsunagi#install). The add-on lets other apps read and add Anki notes. Keep Anki open.
+
+   Already use AnkiConnect? [Tsunagi can take over its settings](https://github.com/mcgrizzz/Tsunagi#replace-ankiconnect).
+
+2. **Install Yomitan and a term dictionary.**
+
+   Follow the [Yomitan getting-started guide](https://yomitan.wiki/getting-started/) to install the extension and dictionaries.
+
+   <Checkpoint>Hold <kbd>Shift</kbd> over Japanese text in your browser. A definition appears.</Checkpoint>
+
+   A **term dictionary** supplies definitions. Yomine's built-in **frequency dictionary** ranks words by how common they are.
+
+3. **Prepare a Japanese note type and card format.**
+
+   <span id="choose-note-type"></span>
+
+   A **note type** is your Anki card template. We recommend **Lapis** for something simple that just works, or **Kiku** for something more customizable.
+
+   <NoteTypeChoices />
+
+   Follow your chosen template's setup guide to import it into Anki and configure its fields in Yomitan. [Donkuri's mining guide](https://donkuri.github.io/learn-japanese/mining/#choosing-a-note-type) also walks through this.
+
+   <MenuPath app="Yomitan" items={['Settings', 'Anki']} />
+
+   For a fresh Tsunagi installation, set the Anki server address to `http://127.0.0.1:7777`. Tsunagi provides the AnkiConnect connection those guides refer to.
 
 </Steps>
 
-<Image src={ankiSettings} alt="Anki settings with two mapped notetypes under Current Notetypes, a green Connected status, and the Yomitan API URL showing Connected." />
+<Checkpoint label="Before you continue">Create one Japanese vocabulary card from Yomitan. Find it in your chosen Anki deck.</Checkpoint>
 
-See [Anki integration](../../guides/anki/) for field-mapping details.
+<span id="connect-anki"></span>
+<span id="connect-yomitan"></span>
+Next, connect this working setup to Yomine.
 
-## Configure media playback
-
-Yomine can seek either asbplayer or mpv.
-
-- **asbplayer:** open **Settings → WebSocket Server** and note the **Server Port** (default `8766`). Set asbplayer's WebSocket URL to `ws://127.0.0.1:8766`.
-- **mpv:** Yomine detects mpv automatically once mpv is running with its IPC socket enabled. Launch it from the **mpv** status indicator (**Launch video in MPV…**), or start mpv yourself with the socket path Yomine expects.
-
-See [Players](../../guides/players/) for the exact mpv command on each platform.
-
-## Configure one-click mining
-
-<Aside type="note">
-One-click mining uses Yomitan's local API to render card fields, then sends the note to Anki through AnkiConnect. It is optional; Yomine still works for finding and reviewing terms without it.
-</Aside>
-
-To enable it:
-
-1. **Install and configure Yomitan** in your browser.
-2. **Enable Yomitan's API server.**
-3. **Open Settings → Anki** in Yomine.
-4. **Keep the Yomitan URL** at `http://127.0.0.1:19633` unless you changed Yomitan's API address.
-5. **Use the Yomitan status check** in the Anki settings dialog.
-
-## Next step
-
-After the checklist is ready, open a subtitle file or load the active subtitle from asbplayer. Continue with [Mine your first session](../first-session/).
+<NextStep href="/getting-started/connect/" label="Connect your setup to Yomine" />
