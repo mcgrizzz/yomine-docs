@@ -1,0 +1,105 @@
+---
+title: "Install Yomine"
+description: "Download the desktop app for your operating system."
+tableOfContents: false
+prev: false
+next: false
+---
+
+import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+import OnboardingPaths from '../../../components/OnboardingPaths.astro';
+import Disclosure from '../../../components/Disclosure.astro';
+import LinkedSections from '../../../components/LinkedSections.astro';
+import LatestReleaseTabs from '../../../components/LatestReleaseTabs.astro';
+import LatestReleaseBadge from '../../../components/LatestReleaseBadge.astro';
+
+<LinkedSections />
+
+Choose your operating system. The first launch prepares Japanese language tools and a frequency dictionary automatically.
+
+<Tabs syncKey="operating-system">
+<TabItem label="Windows">
+
+<LatestReleaseTabs platform="windows" />
+
+<Steps>
+
+1. Open the downloaded setup EXE and follow the installer.
+2. Launch Yomine.
+3. Leave it open while the first-run tools finish loading.
+
+</Steps>
+
+<Disclosure id="install-on-your-platform" title="Windows shows a SmartScreen warning" variant="troubleshooting">
+
+Check that you downloaded from the official Yomine release. For its unsigned installer, **More info → Run anyway** lets you continue.
+
+</Disclosure>
+
+</TabItem>
+<TabItem label="macOS">
+
+<LatestReleaseTabs platform="macos" />
+
+<Steps>
+
+1. Open the DMG and drag Yomine into **Applications**.
+2. Open Yomine from Applications.
+3. Leave it open while the first-run tools finish loading.
+
+</Steps>
+
+<Disclosure title="macOS won't open Yomine" variant="troubleshooting">
+
+After confirming the download came from the official release, open **System Settings → Privacy & Security → Open Anyway**.
+
+If that doesn't work, run this in Terminal, then open Yomine again:
+
+```sh
+xattr -cr /Applications/Yomine.app
+```
+
+</Disclosure>
+
+</TabItem>
+<TabItem label="Linux">
+
+<LatestReleaseTabs platform="linux" />
+
+Choose AppImage for a standalone app, DEB for Debian/Ubuntu, or RPM for Fedora-compatible systems.
+
+<Disclosure title="Install commands" variant="info">
+
+Use the filename you downloaded:
+
+```sh
+chmod +x Yomine_….AppImage
+./Yomine_….AppImage
+```
+
+```sh
+sudo apt install ./Yomine_….deb
+```
+
+```sh
+sudo dnf install ./Yomine_….rpm
+```
+
+</Disclosure>
+
+Launch Yomine and let its first-run tools finish loading.
+
+</TabItem>
+</Tabs>
+
+<Disclosure id="updates" title="Updating an existing install" variant="info">
+
+Yomine checks for updates on launch. When an update is available, click the update button and follow the prompts.
+
+</Disclosure>
+
+<span id="download"></span>
+[All downloads and release notes](https://github.com/mcgrizzz/Yomine/releases/latest) · Current release <LatestReleaseBadge />
+
+<span id="confirm-the-installation"></span>
+<OnboardingPaths />

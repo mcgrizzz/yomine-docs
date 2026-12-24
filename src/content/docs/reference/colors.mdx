@@ -1,0 +1,65 @@
+---
+title: What the word colors mean
+description: What the red, blue, orange, and green underlines, the colored words, and the symbols beside them mean.
+sidebar:
+  hidden: true
+prev: false
+next: false
+---
+
+import Screenshot from '../../../components/Screenshot.astro';
+import ColorKey from '../../../components/ColorKey.astro';
+import example from '../../../assets/word-colors.png';
+import mined from '../../../assets/word-mined.png';
+import settings from '../../../assets/word-color-settings.png';
+
+The **underlines** show how well you know each word, based on your Anki cards. The **colored word** is the one that row is about.
+
+<span hidden>colour colours coloured colour coding</span>
+
+## Underlines in a sentence
+
+<Screenshot src={example} alt="The word 懐かしい in pink, in its sentence. 祖母 has a blue underline, 手紙 orange, 懐かしい red, and 話 green." />
+
+| Underline | Meaning |
+| --- | --- |
+| <ColorKey state="unknown">Red</ColorKey> | **Not in Anki.** You have no card for it, like 懐かしい here |
+| <ColorKey state="new">Blue</ColorKey> | **New.** You have a card but haven't started reviewing it, like 祖母 |
+| <ColorKey state="young">Orange</ColorKey> | **Young.** Your card's review interval is under 30 days, like 手紙 |
+| <ColorKey state="mature">Green</ColorKey> | **Mature.** Your card's interval is 30 days or more, like 話, or the word is on your Ignore List |
+
+Change the 30 days with **Review interval for full credit** in **Settings → Anki**.
+
+Some results can look odd at first:
+
+- **Particles are green.** Common ones such as は and を start on the Ignore List.
+- **Punctuation can be red.** You can disregard it. It isn't a word to learn.
+- **A part you know is red.** It belongs to a longer word or phrase you don't have in Anki. The least-known state wins.
+- **A word you just mined is still red.** The underline catches up after the table refreshes.
+
+## Words in the Term column
+
+The same color marks the word in the Term column and in its sentence. It's pink in the default dark theme.
+
+<Screenshot src={mined} alt="The word 懐かしい after mining, in green with a check mark, and a Mined label below its sentence." />
+
+| What you see | Meaning |
+| --- | --- |
+| Green word with **✓** | Mined from this file. Select **✓** to open the card in Anki |
+| **⚠** | The card has no audio or screenshot. Select it to add them |
+| **?** in a circle | It might match a card you have. Point at it to see which one |
+| **⊘** | Yomitan has no entry for the whole word, so it can't be mined |
+| Gray word | You ignored it. It disappears when the table refreshes |
+| **✓ Mined** below a sentence | You already have a card with this exact sentence |
+
+## Comprehension bars
+
+The small bars below a sentence, and the **Comprehension estimate** above the table, go from red through orange to green as you know more of the words. [How the estimate works](/explanation/vocabulary-states/#comprehension-estimates).
+
+## No underlines, or different colors?
+
+Underlines appear once Yomine finds words from the open file in your Anki cards. [Connect Anki and add your note types](/getting-started/connect/#note-types) if you see none.
+
+To hide some or all of them, open **Appearance → Appearance Settings → Sentence marking**. It also shows the colors your current theme uses, since every theme can have its own.
+
+<Screenshot src={settings} alt="Sentence marking set to Knowledge underlines, with checkboxes for Not in Anki in red, New in blue, Young in orange, and Mature in green." />

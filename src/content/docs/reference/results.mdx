@@ -1,0 +1,85 @@
+---
+title: Results table
+description: Look up every results-table column, filter, state, and mining control.
+sidebar:
+  order: 2
+---
+
+import Screenshot from '../../../components/Screenshot.astro';
+import queueSelection from '../../../assets/mining-queue-selected.png';
+import autoOff from '../../../assets/auto-mode-off.png';
+import DocsVersionNotice from '../../../components/DocsVersionNotice.astro';
+
+<DocsVersionNotice />
+
+The results table groups repeated occurrences of each extracted term after a source is processed.
+
+## Columns
+
+<Screenshot src={queueSelection} alt="Vocabulary results with JLPT and frequency filters, selected rows, sentence controls, and the mining selection bar." />
+
+| Column | Contents and actions |
+| --- | --- |
+| Selection | Appears on unmined rows when Anki and Yomitan are connected; selecting rows adds them to the queue and opens the selection bar |
+| Term | Dictionary form, reading, Shift-hover definition lookup, and [mined and match symbols](/reference/colors/#words-in-the-term-column) |
+| JLPT | Level tag when Yomine has matching JLPT data |
+| Sentence | Example occurrence, occurrence navigation, timestamps, and word-level Shift-hover lookup |
+| Frequency | Combined value from enabled frequency dictionaries and weights |
+| POS | Part-of-speech label |
+
+Right-click the table header and select **Edit columns…** to reorder or hide columns. The Term column always remains visible. Hiding JLPT also hides the per-term level tag.
+
+## Search and filters
+
+- Search matches terms, readings, sentences, and parts of speech.
+- Part-of-speech controls hide or show term categories.
+- The frequency range limits combined frequency values.
+- The **Unranked** checkbox includes or excludes words missing from the frequency dictionaries.
+- Known-word filtering depends on confirmed matches through Anki mappings. **Review interval for full credit** affects comprehension estimates, not whether a matched word is filtered.
+
+When the source contains JLPT-tagged terms, level chips appear:
+
+- Select one chip to isolate that level.
+- <kbd>Ctrl</kbd>-click or <kbd>Command</kbd>-click to combine levels.
+- <kbd>Shift</kbd>-click to select a range.
+- Select the only active level again to clear the JLPT filter.
+
+## Sorting
+
+Select a sortable column heading to change direction. JLPT sorts N5 → N1 by default, with non-JLPT terms last.
+
+- **Frequency** uses the combined enabled dictionary values.
+- **Sentence** can order by chronology, occurrence count, or estimated comprehension; use its mode chip to cycle the available modes.
+
+## Sentence controls
+
+A term can appear in several sentences. Occurrence controls move between them. Timestamped occurrences can seek a connected asbplayer or mpv process.
+
+An exact-sentence check mark appears when a Sentence field is mapped and the displayed sentence already exists in Anki.
+
+## Word colors
+
+Red, blue, orange, and green underlines show how well you know each word. [What the word colors mean](/reference/colors/).
+
+The knowledge-summary card can switch between Anki coverage and estimated knowledge. JLPT and frequency bands appear only when enough source and Anki data exists.
+
+<Screenshot src={autoOff} alt="Select picks and Auto mode Off above the Anki Coverage summary." />
+
+## Mining controls
+
+- A row or checkbox adds or removes a word from the queue.
+- **Queue** in a definition popup adds the chosen definition and card format.
+- **Review…** opens the queue to check sentences, definitions, and card formats.
+- **Mine N** in the selection bar, or **Mine N cards** in review, creates the queued cards.
+- **Clear** empties the queue. A check mark identifies an already-mined word.
+- **Stop** ends an active batch after work already in progress finishes.
+
+See [Mining queue](/guides/mining/).
+
+## Suggested picks and source controls
+
+**Select picks** selects suggested terms while keeping mining manual. **Review N picks** reopens a pending auto review. Open the **Auto mode** menu to choose **Off**, **Review**, or **Mine** for each new video. [Auto mode](/guides/auto-mode/).
+
+Local video sources can show a subtitle-track selector and **Pair video…**. A video queue adds navigation between sources. EPUB opens a chapter/part picker before processing. See [local video mining](/guides/local-media/) and [books](/guides/books/).
+
+**Show uncertain matches** includes words that might match a card you have, marked with **?**. Yomine doesn't count them as known.

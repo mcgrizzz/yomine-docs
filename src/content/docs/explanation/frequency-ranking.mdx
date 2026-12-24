@@ -1,0 +1,35 @@
+---
+title: Frequency ranking and weights
+description: Learn how Yomine combines frequency sources and how weights affect sorting and segmentation.
+sidebar:
+  order: 3
+---
+
+Frequency dictionaries estimate how common a term is in a corpus. Yomine uses them both to prioritize vocabulary and to help choose useful segmentations.
+
+## Sources describe different corpora
+
+A broad web corpus, subtitle corpus, and personal media collection can assign very different ranks to the same term. None is universally correct; each describes the material from which it was built.
+
+Choose sources that resemble what you read or watch. A domain-specific source can be more useful than a larger general corpus.
+
+## Enabled sources contribute to one value
+
+The table's Frequency column is a combined result from enabled dictionaries. A source's weight controls how strongly it influences that result:
+
+- Higher weight gives the source more influence.
+- Lower weight reduces its influence without disabling it.
+- Disabling a source removes it from the calculation.
+
+Weight changes affect relative ordering, not the underlying dictionary archives.
+
+## Missing values are expected
+
+Some terms do not occur in a source. If no enabled dictionary contains a term, it has no frequency. The **Unranked** checkbox above the table decides whether those rows show.
+
+## When to build your own dictionary
+
+Use the Frequency Analyzer when existing corpora do not represent your material—for example, a specific author, franchise, genre, or study collection. Balancing by source can prevent one oversized folder from dominating the resulting archive.
+
+For procedures, see [Manage frequency dictionaries](../../guides/frequency-dictionaries/) and [Build a frequency dictionary](../../guides/frequency-analyzer/).
+

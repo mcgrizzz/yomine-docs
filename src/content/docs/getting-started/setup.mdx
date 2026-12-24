@@ -1,0 +1,57 @@
+---
+title: New to mining?
+description: Prepare Anki, Yomitan, and a Japanese card template before connecting Yomine.
+tableOfContents: false
+prev: false
+next: false
+---
+
+import MenuPath from '../../../components/MenuPath.astro';
+import Checkpoint from '../../../components/Checkpoint.astro';
+import NoteTypeChoices from '../../../components/NoteTypeChoices.astro';
+import { Steps } from '@astrojs/starlight/components';
+import NextStep from '../../../components/NextStep.astro';
+
+Mining means making flashcards from words you encounter while watching or reading. **Anki** stores those cards; **Yomitan** looks up words and fills in their definitions.
+
+Already making cards with Yomitan or asbplayer? [Connect your existing setup](/getting-started/connect/).
+
+<Steps>
+
+1. **Install Anki and an integration add-on.**
+
+   Install [Anki for your computer](https://apps.ankiweb.net/#downloads), then follow [Tsunagi's installation guide](https://github.com/mcgrizzz/Tsunagi#install). The add-on lets other apps read and add Anki notes. Keep Anki open.
+
+   Already use AnkiConnect? [Tsunagi can take over its settings](https://github.com/mcgrizzz/Tsunagi#replace-ankiconnect).
+
+2. **Install Yomitan and a term dictionary.**
+
+   Follow the [Yomitan getting-started guide](https://yomitan.wiki/getting-started/) to install the extension and dictionaries.
+
+   <Checkpoint>Hold <kbd>Shift</kbd> over Japanese text in your browser. A definition appears.</Checkpoint>
+
+   A **term dictionary** supplies definitions. Yomine's built-in **frequency dictionary** ranks words by how common they are.
+
+3. **Prepare a Japanese note type and card format.**
+
+   <span id="choose-note-type"></span>
+
+   A **note type** is your Anki card template. We recommend **Lapis** for something simple that just works, or **Kiku** for something more customizable.
+
+   <NoteTypeChoices />
+
+   Follow your chosen template's setup guide to import it into Anki and configure its fields in Yomitan. [Donkuri's mining guide](https://donkuri.github.io/learn-japanese/mining/#choosing-a-note-type) also walks through this.
+
+   <MenuPath app="Yomitan" items={['Settings', 'Anki']} />
+
+   For a fresh Tsunagi installation, set the Anki server address to `http://127.0.0.1:7777`. Tsunagi provides the AnkiConnect connection those guides refer to.
+
+</Steps>
+
+<Checkpoint label="Before you continue">Create one Japanese vocabulary card from Yomitan. Find it in your chosen Anki deck.</Checkpoint>
+
+<span id="connect-anki"></span>
+<span id="connect-yomitan"></span>
+Next, connect this working setup to Yomine.
+
+<NextStep href="/getting-started/connect/" label="Connect your setup to Yomine" />

@@ -1,0 +1,46 @@
+---
+title: "Use separate profiles"
+description: "Keep different settings and mining histories in separate profiles."
+tableOfContents: false
+prev: false
+next: false
+---
+
+import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+import NextStep from '../../../components/NextStep.astro';
+import Disclosure from '../../../components/Disclosure.astro';
+import LinkedSections from '../../../components/LinkedSections.astro';
+import Screenshot from '../../../components/Screenshot.astro';
+import profiles from '../../../assets/profiles-settings-current.png';
+
+<LinkedSections />
+
+Profiles keep their own settings, ignore lists, and mined-card history. They share frequency dictionaries.
+
+<Steps>
+
+1. Open **Settings → Profiles**.
+2. Create a profile, copy an existing one, or select **Switch**.
+3. <span id="switch-profiles"></span>Finish or cancel active mining, then confirm the restart. The loaded file and queued mining will be lost.
+
+</Steps>
+
+<Screenshot src={profiles} alt="Profiles dialog with the active profile and create, copy, rename, and switch controls." />
+
+Switching a Yomine profile doesn't switch Anki's active profile. Check your Anki collection and mappings afterward.
+
+<Disclosure id="create-or-copy-a-profile" title="What does copying include?" variant="info">
+
+The profile's settings, ignore list, and mined history. Create a fresh profile if you want to configure them separately.
+
+</Disclosure>
+
+
+
+<Disclosure id="rename-delete-or-back-up" title="Rename, delete, or back up a profile" variant="info">
+
+Use its rename or delete action in **Settings → Profiles**. Deleting removes that profile's settings, ignore list, and mined history; the last profile can't be deleted.
+
+For a backup, use **File → Open Data Folder**, close Yomine, and copy the directory. Back up Anki separately.
+
+</Disclosure>

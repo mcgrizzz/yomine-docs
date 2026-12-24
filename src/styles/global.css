@@ -1,5 +1,86 @@
 @layer base, starlight, theme, components, utilities;
-
 @import '@astrojs/starlight-tailwind';
 @import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/utilities.css' layer(utilities);
+
+:root {
+  --sl-font: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --sl-color-accent-low: #103841;
+  --sl-color-accent: #76dbe0;
+  --sl-color-accent-high: #bceff0;
+  --sl-color-bg: #151d28;
+  --sl-color-bg-nav: #151d28;
+  --sl-color-bg-sidebar: #151d28;
+  --sl-color-hairline-light: #2e3a47;
+  --sl-color-hairline: #2e3a47;
+  --sl-color-white: #edf3f7;
+  --sl-content-width: 48rem;
+  --docs-troubleshooting: #edc078;
+  --docs-ink: #edf3f7;
+  --docs-muted: #afbdca;
+  --docs-line: #2e3a47;
+  --docs-surface: #1d2733;
+  --docs-action: #147680;
+  --docs-action-hover: #10646e;
+}
+:root[data-theme='light'] {
+  --sl-color-accent-low: #e2f2f2;
+  --sl-color-accent: #087681;
+  --sl-color-accent-high: #07525c;
+  --sl-color-bg: #fdfdfb;
+  --sl-color-bg-nav: #fdfdfb;
+  --sl-color-bg-sidebar: #f7f9f8;
+  --sl-color-hairline-light: #dce5e4;
+  --sl-color-hairline: #dce5e4;
+  --sl-color-white: #182f38;
+  --docs-troubleshooting: #96601b;
+  --docs-ink: #182f38;
+  --docs-muted: #4e626b;
+  --docs-line: #dce5e4;
+  --docs-surface: #ffffff;
+  --docs-action: #0b7781;
+  --docs-action-hover: #075c65;
+}
+body { -webkit-font-smoothing: antialiased; }
+.site-title { letter-spacing: -0.025em; font-weight: 750; }
+.sl-markdown-content { color: var(--docs-ink); font-size: 1.025rem; line-height: 1.7; }
+.sl-markdown-content p { margin-block: 1rem; }
+.sl-markdown-content :is(h1, h2, h3, h4) { color: var(--docs-ink); letter-spacing: -0.025em; }
+h1#_top { color: var(--docs-ink); font-size: clamp(2rem, 4vw, 2.7rem); line-height: 1.15; letter-spacing: -0.035em; font-weight: 750; }
+.sl-markdown-content h2 { font-size: 1.45rem; line-height: 1.3; margin-top: 2rem; }
+.sl-markdown-content h3 { font-size: 1.15rem; }
+.sl-markdown-content strong { font-weight: 650; }
+.sl-markdown-content li + li { margin-top: 0.45rem; }
+.sl-markdown-content :is(ul, ol) { padding-inline-start: 1.4rem; }
+.sl-markdown-content .sl-steps { padding-inline-start: 0; }
+.sl-markdown-content .sl-steps > li { padding-bottom: 1.1rem; }
+.sl-markdown-content details { margin-block: 1rem; padding: 0.95rem 1rem; border-top: 1px solid var(--docs-line); }
+.sl-markdown-content details + details { margin-top: -1rem; }
+.sl-markdown-content summary { color: var(--docs-ink); cursor: pointer; font-weight: 650; line-height: 1.5; }
+.sl-markdown-content summary::marker { color: var(--sl-color-accent); }
+.sl-markdown-content details[open] > :not(summary) { margin-top: 0.9rem; }
+.sl-markdown-content table { font-size: 0.93rem; line-height: 1.55; }
+.sl-markdown-content th { color: var(--docs-ink); }
+.sl-markdown-content td { color: var(--docs-muted); }
+.sl-markdown-content a:not([class]) { text-underline-offset: 0.18em; }
+.sidebar-content { font-size: 0.9rem; }
+.sidebar-content a { color: var(--docs-muted); }
+.sidebar-content a[aria-current='page'] { color: #fff; background: var(--docs-action); }
+.sidebar-content .large { color: var(--docs-ink); }
+.content-panel { border-top-color: var(--docs-line); }
+:root:not([data-has-sidebar]) .sl-container { max-width: 72rem; }
+:root:not([data-has-sidebar]) .content-panel { border-top: 0; }
+:root:not([data-has-sidebar]) .sl-markdown-content { margin-top: 0; }
+:root:not([data-has-sidebar]) .content-panel + .content-panel { padding-top: 0; }
+@media (max-width: 50rem) {
+  .sl-markdown-content { font-size: 1rem; line-height: 1.65; }
+  .sl-markdown-content h2 { font-size: 1.4rem; }
+}
+
+:root:not([data-has-sidebar]) h1#_top { font-size: clamp(2.4rem, 3.6vw, 3.25rem); }
+
+
+.sl-markdown-content .source-quickstart p { margin-block: 0.6rem; }
+.source-quickstart .menu-path { margin-block: 0.65rem; }
+.sl-markdown-content .source-quickstart .sl-steps > li { padding-bottom: 0.3rem; }
+.source-quickstart .checkpoint { margin-block: 1rem; }

@@ -1,0 +1,76 @@
+---
+title: Interface and menus
+description: What each button, menu item, and status light does.
+sidebar:
+  order: 3
+---
+
+import DocsVersionNotice from '../../../components/DocsVersionNotice.astro';
+
+<DocsVersionNotice />
+
+## Top-bar controls
+
+| Control | Behavior |
+| --- | --- |
+| Sun or moon | Switches between light and dark themes |
+| **字** | Switches Japanese text between sans-serif and serif |
+| **🔄** | Refreshes the loaded table's ignore, Anki, dictionary, and filter state |
+| **Local / asbplayer** | Selects whether card media comes from a local video or the browser |
+| Update button | Installs an available update or opens its release page |
+
+**F5** and **Ctrl/Command + R** also refresh the loaded table. Mining must finish before changing media modes.
+
+## File menu
+
+- **Open File…** opens subtitles, TXT, EPUB, or videos. Selecting several videos creates a queue.
+- **Open Folder…** creates a queue from videos directly in a folder.
+- **Open Recent** reopens a recent source; **All Recent Files** shows the longer list.
+- **Load from asbplayer…** loads subtitles from connected browser media.
+- **Open Data Folder** opens Yomine's local data directory.
+
+## Mining menu
+
+- **Ignore List** shows the words you've ignored, and imports or exports the list.
+- **Part of Speech Filters** controls visible word types.
+- **Text Filters** removes or replaces source text before analysis; it has presets, and a sample test to try before saving.
+- **Frequency Dictionaries** installs, enables, hides, and weights ranking sources.
+- **Auto Mode** configures automatic card selection and count/score limits.
+- **Batches** opens recorded batch summaries and the latest batch's recovery actions. It's disabled until you mine something.
+- **Frequency Analyzer** builds frequency data from a collection of files.
+
+## Appearance menu
+
+- **Themes** opens the theme selection/editor window.
+- **Appearance Settings** adjusts interface and definition scale, and which [word colors](/reference/colors/) show.
+
+## Settings menu
+
+- **Anki** tests Anki/Yomitan connections, maps fields, and sets the comprehension interval.
+- **Local Media** configures ffmpeg, card audio, screenshots, and padding.
+- **WebSocket Server** configures asbplayer's port and polling.
+- **Profiles** manages separate settings, ignore lists, and mined history.
+- **Setup Checklist** reports language tools, dictionaries, connections, and media readiness.
+- **About Yomine** shows the version, project links, issue reporting, and update controls.
+
+## Source controls
+
+The loaded source can show a subtitle-track selector, **Pair video…**, video queue navigation, and auto mode controls. **Select picks** selects suggested vocabulary without enabling automatic mining. **Review N picks** reopens a pending auto review.
+
+See [results controls](/reference/results/), [local video mining](/guides/local-media/), and [auto mode](/guides/auto-mode/).
+
+## Status indicators
+
+| State | Meaning |
+| --- | --- |
+| Green circle | Integration is reachable |
+| Yellow triangle | Integration needs attention, such as asbplayer waiting for a client or the loaded video being in a background tab |
+| Red cross | A service error occurred; inspect the tooltip or connection details |
+| Half-filled circle | Starting, checking, or syncing |
+| Empty circle | Integration is unavailable or stopped |
+
+The top bar shows **mpv** in Local mode and **asbplayer** in asbplayer mode. Select **mpv** to open the loaded video in it, or **asbplayer** for its menu. mpv only plays and seeks. Card audio and screenshots need ffmpeg, which you can check in **Settings → Local Media**.
+
+## Dialog behavior
+
+Settings are generally staged until **Save Settings**. **Test connection** checks entered values without saving them. **Save & Apply** in Text Filters also reprocesses the loaded source. Switching profiles restarts Yomine and discards the loaded file and queued mining.

@@ -1,0 +1,22 @@
+---
+interface Props { app: string; items: string[]; }
+const { app, items } = Astro.props;
+---
+<div class="menu-path" aria-label={`In ${app}: ${items.join(' → ')}`}>
+  <span class="app">{app}</span>
+  <span class="path">
+    {items.map((item, index) => (
+      <span class="path-part">
+        {index > 0 && <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" /></svg>}
+        <span>{item}</span>
+      </span>
+    ))}
+  </span>
+</div>
+<style>
+  .menu-path { display: flex; align-items: center; flex-wrap: wrap; gap: 0.65rem 0.85rem; margin-block: 1rem; font-size: 0.88rem; line-height: 1.5; }
+  .app { border: 1px solid var(--docs-line); border-radius: 0.35rem; padding: 0.3rem 0.6rem; background: var(--docs-surface); color: var(--docs-muted); font-weight: 650; }
+  .path { display: flex; align-items: center; flex-wrap: wrap; gap: 0.35rem; }
+  .path-part { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--docs-ink); font-weight: 600; }
+  svg { width: 0.8rem; height: 0.8rem; flex-shrink: 0; fill: none; stroke: var(--docs-muted); stroke-width: 1.5; }
+</style>

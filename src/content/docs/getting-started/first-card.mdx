@@ -1,0 +1,58 @@
+---
+title: Mine your first cards
+description: Mine your first cards with your own content.
+tableOfContents: false
+prev: false
+next: false
+---
+
+import Disclosure from '../../../components/Disclosure.astro';
+import queueSelection from '../../../assets/mining-queue-selected.png';
+import Screenshot from '../../../components/Screenshot.astro';
+import queueReview from '../../../assets/mining-queue-review.png';
+import definitionQueue from '../../../assets/definition-popup-queue.png';
+import { Steps } from '@astrojs/starlight/components';
+import SourcePaths from '../../../components/SourcePaths.astro';
+import Checkpoint from '../../../components/Checkpoint.astro';
+
+Start with something you want to watch or read. [Connect your setup](/getting-started/connect/) if you haven't yet.
+
+<SourcePaths compact heading="Load your content" description="Open your video, book, or text using one of these guides, then continue below." />
+
+## Queue and mine
+
+The screenshots show the **local video** flow with **25 queued words**. The same queue and review steps work for browser video and books.
+
+<Steps>
+
+1. **Queue your words.**
+
+   Choose a sentence with the arrows, then click the row to queue the word with its top definition. Click other rows to add more words.
+
+   <Screenshot src={queueSelection} alt="Selected vocabulary rows and the selection bar with Review…, Mine 25, and Clear." />
+
+   <Disclosure title="Choose another definition">
+
+   Hold <kbd>Shift</kbd> over the word, then select **Queue** beside the definition you want.
+
+   <Screenshot src={definitionQueue} alt="Definition popup with the Card format selector and Queue button, above the selected vocabulary row." />
+
+   </Disclosure>
+
+2. **Review your queue.**
+
+   Select **Review…** in the selection bar. Check the sentence and definition. In **Local** video mode, you can also preview the screenshot and listen to the sentence audio.
+
+   <Screenshot src={queueReview} alt="Review selection window with queued words on the left, sentence and definition on the right, and the Mine cards button below." />
+
+3. **Mine your queue.**
+
+   Select **Mine N cards** in the review window (**Mine 25 cards** in this example), then check the new notes in Anki.
+
+</Steps>
+
+<Checkpoint label="Check your cards">Each card has a word, definition, and sentence. For video, check the sentence audio and screenshot too.</Checkpoint>
+
+Wondering about the red, blue, orange, and green underlines? [See what the word colors mean](/reference/colors/).
+
+One word or several, the flow is the same. [Manage your queue](/guides/mining/).

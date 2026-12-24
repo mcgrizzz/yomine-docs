@@ -1,0 +1,88 @@
+---
+title: Connect your setup to Yomine
+description: Keep your working mining setup and enable Yomine's definitions, Anki filtering, and card creation.
+tableOfContents: false
+prev: false
+next: false
+---
+
+import MenuPath from '../../../components/MenuPath.astro';
+import Checkpoint from '../../../components/Checkpoint.astro';
+import TsunagiRecommendation from '../../../components/TsunagiRecommendation.astro';
+import { Steps } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextStep from '../../../components/NextStep.astro';
+import Disclosure from '../../../components/Disclosure.astro';
+import LinkedSections from '../../../components/LinkedSections.astro';
+import connections from '../../../assets/anki-connection-check-current.png';
+import mapping from '../../../assets/anki-field-mapping-current.png';
+
+<LinkedSections />
+
+Keep your existing deck and note type. Yomine uses your Anki vocabulary to hide words you already have, then helps you choose new ones from your content.
+
+[Install Yomine](/getting-started/install/) if you haven't yet. If Yomitan can't create cards in Anki, [prepare those apps first](/getting-started/setup/).
+
+<TsunagiRecommendation />
+
+<Steps>
+
+1. **Enable Yomitan's API companion.**
+
+   <span id="connect-yomitan"></span>
+
+   This lets Yomine request definitions and card formats from your browser. Even a working asbplayer setup may still need it.
+
+   Follow the [yomitan-api installation guide](https://github.com/yomidevs/yomitan-api#installation), then enable advanced options in Yomitan.
+
+   <MenuPath app="Yomitan" items={['Settings', 'General', 'Enable Yomitan API', 'More…', 'Test']} />
+
+   <Checkpoint>The API test passes. Keep this browser profile and Anki open.</Checkpoint>
+
+2. **Check both connections in Yomine.**
+
+   <span id="connect-anki"></span>
+
+   <MenuPath app="Yomine" items={['Settings', 'Anki']} />
+
+   Yomine detects the default connection settings automatically.
+
+   <Screenshot src={connections} alt="The Connections section in Anki settings, with green Connected indicators for Anki and Yomitan." />
+
+   <Checkpoint>Anki and Yomitan both show <strong>Connected</strong>.</Checkpoint>
+
+   If either fails, use its **Configure → Test connection** control, then follow the [connection help](#anki-connection-help).
+
+3. **Add the Anki note types Yomine should use.**
+
+   <span id="note-types"></span>
+
+   <MenuPath app="Yomine" items={['Settings', 'Anki', '+ Add note type']} />
+
+   Use **Edit** for a type already listed. Need a template? [Choose Lapis or Kiku](/getting-started/setup/#choose-note-type).
+
+   Add the types holding words you already study. For local video, also add the type you'll mine into. These may be the same type.
+
+   Fields are filled automatically for common types such as **Kiku, Lapis, and Kaishi 1.5k**, and guessed for others. Check any sample values, then **Save Settings**.
+
+   If the type has existing notes, **Show preview** lets you check their picture and audio. An empty type can be saved without a preview; verify its fields with your first card.
+
+   <Screenshot src={mapping} alt="Kiku field mapping with detected fields and an expanded picture and audio preview." />
+
+</Steps>
+
+<Checkpoint label="Before you continue">Your Japanese note types are listed in Anki settings.</Checkpoint>
+
+
+
+<Disclosure id="anki-connection-help" title="A connection test failed" variant="troubleshooting">
+
+For Anki, check that a collection is open and restart after installing an add-on. For Yomitan, first get its own API test to pass.
+
+Follow the reported error: [Anki connection help](/guides/troubleshooting/#anki-does-not-connect) or [Yomitan connection help](/guides/troubleshooting/#yomitan-does-not-connect).
+
+</Disclosure>
+
+<NextStep href="/getting-started/first-card/" label="Mine your first cards in Yomine" />
+
+

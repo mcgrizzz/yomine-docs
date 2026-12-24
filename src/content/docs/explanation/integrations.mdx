@@ -1,0 +1,48 @@
+---
+title: Player and card-creation integrations
+description: How Anki, Yomitan, ffmpeg, asbplayer, and mpv contribute to mining.
+---
+
+import DocsVersionNotice from '../../../components/DocsVersionNotice.astro';
+
+<DocsVersionNotice />
+
+Each integration supplies a different part of the workflow.
+
+| Component | Responsibility |
+| --- | --- |
+| Tsunagi or AnkiConnect | Reads Anki notes and review state, creates mined notes, and saves media |
+| Yomitan local API | Supplies definitions and renders configured term card formats |
+| ffmpeg | Inspects local videos, extracts text subtitles, and cuts sentence audio/screenshots |
+| asbplayer WebSocket client | Supplies browser subtitles, timestamp seeking, and browser media recording |
+| mpv IPC | Plays and seeks a local video |
+
+## Direct card creation
+
+Queuing chooses the words, definitions, and sentences. When you mine the queue, Yomine asks Yomitan to render each card and sends the notes to Anki. Text and book sources can use this path without video media.
+
+## Local media
+
+In **Local** mode, card media comes from the paired video. ffmpeg cuts the sentence audio and extracts a screenshot; the note type's configured destination fields receive them. mpv can be closed while this happens.
+
+Opening a video selects Local mode. Opening only a subtitle file can require pairing a video explicitly. The pairing and timestamps determine where media comes from.
+
+## asbplayer mining
+
+In **asbplayer** mode, the browser records media. The loaded video's active tab and subtitle track matter. A background loaded video produces a warning; do not treat a connected WebSocket client as proof that the correct media is ready.
+
+When a standalone subtitle file is not bound to a browser video, capture can use asbplayer's active tab. Load the video from asbplayer to make that relationship explicit.
+
+## mpv seeking
+
+mpv exposes an IPC endpoint for playback and timestamp seeking. It does not record card media. Local-mode audio/screenshots come from ffmpeg regardless of whether mpv is connected.
+
+## Local addresses
+
+- Anki: `localhost`, port `8765` by default.
+- Yomitan: `http://127.0.0.1:19633`.
+- asbplayer WebSocket: `ws://127.0.0.1:8766`.
+- mpv on macOS/Linux: `/tmp/mpv-socket`.
+- mpv on Windows: `\\.\pipe\tmp\mpv-socket`.
+
+For setup, see [Anki and Yomitan](/guides/anki/), [local media](/guides/local-media/), and [video players](/guides/players/).

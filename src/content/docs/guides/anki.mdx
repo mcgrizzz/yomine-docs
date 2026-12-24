@@ -1,0 +1,62 @@
+---
+title: "Anki connections & fields"
+description: "Adjust connections, field mappings, and comprehension credit."
+tableOfContents: false
+prev: false
+next: false
+---
+
+import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+import NextStep from '../../../components/NextStep.astro';
+import Disclosure from '../../../components/Disclosure.astro';
+import LinkedSections from '../../../components/LinkedSections.astro';
+
+
+<LinkedSections />
+
+For your first connection, follow [Connect your setup](/getting-started/connect/). Use this page to change an existing setup.
+
+## Note type fields
+
+<span id="add-or-update-a-notetype-mapping"></span>
+Open **Settings → Anki** and select **Edit** beside a note type.
+
+- **Term** and **Reading** identify words already in Anki.
+- **Sentence** recognizes sentences you've already mined.
+- **Sentence audio** and **Picture** receive media from local videos.
+
+Check the sample values, then **Save Settings**. Map the note type used by your Yomitan card format for local media; it may differ from the types holding your existing vocabulary.
+
+## Comprehension credit
+
+<span id="adjust-comprehension-credit"></span>
+<span id="change-when-a-card-counts-as-known"></span>
+**Review interval for full credit** defaults to 30 days. Shorter intervals get partial credit in comprehension estimates.
+
+Changing it affects comprehension and knowledge markings. Confirmed Anki word matches are filtered independently of maturity.
+
+<Disclosure id="connect-anki" title="Connection address, port, or authentication" variant="info">
+
+In **Settings → Anki**, select **Configure** beside Anki. Enter the host without a URL or port, set the port separately, and add a key under **Authentication** if required.
+
+Use `localhost` for this computer. AnkiConnect normally uses `8765`; Tsunagi uses `7777` unless it took over another port. **Test connection** checks entered values. **Save Settings** applies them.
+
+If Tsunagi reports missing permissions, adjust the displayed app's role in its settings and test again.
+
+</Disclosure>
+
+<Disclosure id="enable-one-click-mining-with-yomitan" title="Yomitan definitions or card formats aren't available" variant="troubleshooting">
+
+Follow [Yomitan setup](/getting-started/connect/#connect-yomitan). If the API test passes but a word has no definition, check the term dictionaries enabled in Yomitan. Yomine's frequency dictionaries provide ranks, rather than definitions.
+
+If a card format is missing, check that it's a **term** format in the active Yomitan profile.
+
+</Disclosure>
+
+<Disclosure id="refresh-after-anki-changes" title="I changed note types, fields, or review history" variant="info">
+
+Keep Anki open. If you changed fields in Anki, refresh the note type list, check the mappings, and save. The open table updates after Yomine syncs with Anki. Use **F5** or **🔄** if it doesn't.
+
+Removing a Yomine mapping keeps your Anki notes.
+
+</Disclosure>

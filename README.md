@@ -1,49 +1,31 @@
-# Starlight Starter Kit: Basics
+# Yomine documentation
 
-[![Built with Starlight](https://astro.badg.es/v2/built-with-starlight/tiny.svg)](https://starlight.astro.build)
+User documentation for [Yomine](https://github.com/mcgrizzz/Yomine), built with Astro and Starlight.
 
-```
-npm create astro@latest -- --template starlight
-```
+The site follows four documentation modes:
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+- **Getting Started** — a guided first success.
+- **How-to Guides** — procedures for a specific goal or problem.
+- **Explanation** — mental models and design reasoning.
+- **Reference** — exhaustive controls, defaults, formats, and states.
 
-## 🚀 Project Structure
+## Local development
 
-Inside of your Astro + Starlight project, you'll see the following folders and files:
-
-```
-.
-├── public/
-├── src/
-│   ├── assets/
-│   ├── content/
-│   │   └── docs/
-│   └── content.config.ts
-├── astro.config.mjs
-├── package.json
-└── tsconfig.json
+```sh
+npm install
+npm run dev
 ```
 
-Starlight looks for `.md` or `.mdx` files in the `src/content/docs/` directory. Each file is exposed as a route based on its file name.
+Create the production site with `npm run build`.
 
-Images can be added to `src/assets/` and embedded in Markdown with a relative link.
+User-facing pages live in `src/content/docs/`. Source-linked maintenance rules live in `DOCS_SYNC.md`; writing and media standards live in `CONTRIBUTING.md`.
 
-Static assets, like favicons, can be placed in the `public/` directory.
+Application build instructions belong in the main Yomine repository rather than this user guide.
 
-## 🧞 Commands
+## Validation and release refresh
 
-All commands are run from the root of the project, from a terminal:
+Run `npm run check:docs` to build the site and check local links, anchors, and media references. The pull-request workflow runs the same command.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+Installer links and the 0.8 documentation notice are resolved at build time. Run **Deploy to GitHub Pages** after an app release for an immediate refresh; the daily scheduled deployment also refreshes them. Follow the release checklist in `DOCS_SYNC.md` before publishing documentation for new app behavior.
 
-## 👀 Want to learn more?
-
-Check out [Starlight’s docs](https://starlight.astro.build/), read [the Astro documentation](https://docs.astro.build), or jump into the [Astro Discord server](https://astro.build/chat).
+Use Windows tooling for frontend commands in the shared Windows checkout. For Linux checks, use a separate checkout with its own dependencies and build output.

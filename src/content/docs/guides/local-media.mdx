@@ -1,0 +1,83 @@
+---
+title: Mine a local video
+description: Make cards with sentence audio and screenshots from a video on your computer.
+tableOfContents: false
+prev: false
+next: false
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import MenuPath from '../../../components/MenuPath.astro';
+import Checkpoint from '../../../components/Checkpoint.astro';
+import LinkedSections from '../../../components/LinkedSections.astro';
+import Disclosure from '../../../components/Disclosure.astro';
+
+<LinkedSections />
+
+<div class="source-quickstart">
+
+[Connect your setup](/getting-started/connect/) first.
+
+<Steps>
+
+1. **Check ffmpeg once.**
+
+   <span id="map-the-destination-fields"></span>
+   <span id="prepare-ffmpeg"></span>
+
+   <MenuPath app="Yomine" items={['Settings', 'Local Media']} />
+
+   ffmpeg should show **Found**. Otherwise use **Download**, or **Configure** to select its executable.
+
+2. **Drop your video onto Yomine.**
+
+   <span id="open-a-video-and-choose-subtitles"></span>
+
+   Japanese subtitles load automatically. If several tracks appear beside the title, choose the dialogue track.
+
+</Steps>
+
+<span id="mine-and-adjust-media"></span>
+<Checkpoint label="Ready to mine"><a href="/getting-started/first-card/#queue-and-mine">Queue a word, review it, then mine.</a> Your video supplies sentence audio and a screenshot.</Checkpoint>
+
+<Disclosure title="Separate subtitles, multiple episodes, or mpv">
+
+<span id="pair-a-video-with-an-open-subtitle-file"></span>
+
+**Separate subtitles:** use matching names such as `episode01.mkv` and `episode01.ja.srt`, or open the subtitles and select **Pair video…** beside the title.
+
+<span id="open-a-folder-or-several-videos"></span>
+
+**Multiple episodes:** use **File → Open Folder…**, or drop several videos at once, to load a video queue.
+
+<span id="connect-mpv"></span>
+<span id="launch-mpv-from-yomine"></span>
+
+**Watch with mpv:** once the video is open, select **mpv** in Yomine's top bar. If Yomine can't find mpv, it asks you to locate it.
+
+<span id="start-mpv-yourself"></span>
+
+Starting mpv yourself? Use:
+
+macOS/Linux:
+
+```sh
+mpv --input-ipc-server=/tmp/mpv-socket video-file.mkv
+```
+
+Windows PowerShell:
+
+```powershell
+mpv --input-ipc-server=\\.\pipe\tmp\mpv-socket video-file.mkv
+```
+
+<span id="verify-seeking"></span>
+
+Click a subtitle timestamp in Yomine to seek.
+
+</Disclosure>
+
+<span id="after-your-first-video"></span>
+[Media missing?](/guides/troubleshooting/#a-card-has-no-audio-or-screenshot) · [Subtitle help](/guides/troubleshooting/#a-video-has-no-usable-japanese-subtitles)
+
+</div>

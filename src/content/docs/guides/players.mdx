@@ -1,0 +1,60 @@
+---
+title: "Mine from asbplayer"
+description: "Load browser subtitles and record card media from the active video."
+tableOfContents: false
+prev: false
+next: false
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import MenuPath from '../../../components/MenuPath.astro';
+import Checkpoint from '../../../components/Checkpoint.astro';
+import LinkedSections from '../../../components/LinkedSections.astro';
+import Disclosure from '../../../components/Disclosure.astro';
+
+<LinkedSections />
+
+<div class="source-quickstart">
+
+[Connect your setup](/getting-started/connect/) first, including Yomitan's API companion.
+
+<Steps>
+
+1. **Connect asbplayer once.**
+
+   <span id="connect-asbplayer"></span>
+
+   Choose **asbplayer** in Yomine's top bar. If you have several local videos open, close that queue first.
+
+   <MenuPath app="asbplayer" items={['Settings', 'MISC', 'WebSocket client']} />
+
+   Enable it and set the URL to `ws://127.0.0.1:8766`.
+
+2. **Load your video's subtitles.**
+
+   <span id="load-subtitles-from-asbplayer"></span>
+
+   Open the video and subtitles in asbplayer.
+
+   <MenuPath app="Yomine" items={['File', 'Load from asbplayer…']} />
+
+   Choose the video and select **Load**.
+
+</Steps>
+
+<Checkpoint label="Ready to mine">Keep the loaded video active, then <a href="/getting-started/first-card/#queue-and-mine">queue, review, and mine your words</a>. asbplayer records the audio and screenshot.</Checkpoint>
+
+<Disclosure id="follow-new-or-active-videos" title="Automatically load the next video">
+
+In **Load from asbplayer…** or the menu on the **asbplayer** status light, enable **Follow new videos** for new episodes or **Follow active tab** to follow the tab you're using. Opening a local file pauses following.
+
+</Disclosure>
+
+<span id="connect-mpv"></span>
+<span id="launch-mpv-from-yomine"></span>
+<span id="start-mpv-yourself"></span>
+<span id="verify-seeking"></span>
+<span id="after-your-first-video"></span>
+[Connection help](/guides/troubleshooting/#asbplayer-stays-yellow) · [Using mpv?](/guides/local-media/#connect-mpv)
+
+</div>

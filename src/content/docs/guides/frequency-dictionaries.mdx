@@ -1,0 +1,53 @@
+---
+title: Add a frequency dictionary
+description: Rank words using dictionaries that match your reading and viewing.
+tableOfContents: false
+prev: false
+next: false
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextStep from '../../../components/NextStep.astro';
+import Disclosure from '../../../components/Disclosure.astro';
+import LinkedSections from '../../../components/LinkedSections.astro';
+import dictionaries from '../../../assets/frequency-dictionaries.png';
+
+<LinkedSections />
+
+Yomine includes a default frequency dictionary. Add another when you want rankings that better match what you watch or read.
+
+<span id="install-a-dictionary"></span>
+<Steps>
+
+1. **Open Mining → Frequency Dictionaries.**
+
+   Select **Download** beside a recommended dictionary, or **Import from file…** to use a Yomitan-compatible ZIP from your computer.
+
+   <Screenshot src={dictionaries} alt="Frequency Dictionaries with JPDB and Jiten installed, and a weight for each." caption="Manage the dictionaries that contribute to your word rankings." />
+
+2. **Check that it's ticked.**
+
+   New dictionaries start enabled, and your open file is ranked again automatically.
+
+</Steps>
+
+<Disclosure id="change-dictionary-weights" title="Give one dictionary more influence" variant="info">
+
+Raise the **Weight** of dictionaries that match your material and lower the others, then **Save Settings**. Your open file updates.
+
+If a word is absent from every enabled dictionary, its frequency is unknown. The results table's **Unranked** checkbox includes or excludes these words.
+
+See [how combined rankings work](/explanation/frequency-ranking/) for the calculation.
+
+</Disclosure>
+
+<Disclosure id="enable-disable-or-remove-a-dictionary" title="Disable or remove a dictionary" variant="info">
+
+Untick it to leave it out of the rankings, then **Save Settings**. Tick it again to bring it back. The eye icon also hides it from the list.
+
+The trash icon deletes it for all your profiles. You can download the recommended ones again from the same window.
+
+</Disclosure>
+
+<NextStep href="/guides/mining/" label="Choose and mine words" />

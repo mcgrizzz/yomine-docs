@@ -6,6 +6,8 @@ on:
   push:
     branches: [ main ]
   # Allows you to run this workflow manually from the Actions tab on GitHub.
+  schedule:
+    - cron: '17 7 * * *'
   workflow_dispatch:
 
 # Allow this job to clone the repo and create a page deployment
