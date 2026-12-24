@@ -2,9 +2,8 @@
 
 The user documentation was checked against:
 
-- **App commit:** `79f637efd88d3e90cb16498966bf58258c700cbe`
-- **Branch:** `mcgrizzz/Yomine` `main`
-- **Synced:** 2026-07-15
+- **App release:** `v0.8.0` (`5a84e550ca3ad0a7ed1d6afe48127a3d842ce0ff`)
+- **Synced:** 2026-12-23
 
 ## Review only changes after the marker
 
@@ -12,10 +11,10 @@ From the docs repository, update a sibling Yomine checkout and inspect commits a
 
 ```sh
 git -C ../../yomine fetch
-git -C ../../yomine log --oneline 79f637efd88d3e90cb16498966bf58258c700cbe..origin/main
+git -C ../../yomine log --oneline v0.8.0..origin/main
 ```
 
-After verifying every user-facing change, update the commit and date above.
+After verifying every user-facing change, update the release and date above. Read the release's code, not `main`: readers have the release.
 
 ## Authoritative sources
 
@@ -53,6 +52,7 @@ After verifying every user-facing change, update the commit and date above.
 | Dictionary management | `guides/frequency-dictionaries.mdx` |
 | Frequency Analyzer procedure | `guides/frequency-analyzer.mdx` |
 | Product mental model | `explanation/how-yomine-works.mdx` |
+| Word colors, underlines, and Term column symbols | `reference/colors.mdx` |
 | Knowledge and mined states | `explanation/vocabulary-states.mdx` |
 | Frequency model | `explanation/frequency-ranking.mdx` |
 | Integration responsibilities | `explanation/integrations.mdx` |
@@ -73,17 +73,30 @@ Verify these directly from source during every sync:
 - asbplayer port and poll interval
 - mpv path and platform endpoints
 - Setup-banner completion rules
+- Underline states, colors, and Term column symbols
 - Release asset names and installer availability
 - Results-table columns and visibility rules
 - Status colors and active-player behavior
 
 This marker covers `src/content/docs/` and its supporting contributor files. The screenshot capture rig is maintained separately.
 
-## Current workflow review
+## Held for the next release
 
-Queue actions checked against the current checkout on 2026-10-17: `DefinitionPopover.svelte` uses **Queue**; `TermTable.svelte` uses **Review…** and **Mine N**; `ReviewDialog.svelte` uses **Mine N cards**; `selection.ts` stages both row selections and popup entries in the same queue. The first-card guide starts with the user's own content. This replaces the obsolete direct-mine/pickaxe instructions.
+These are on the app's `main` (`65ab6d4`, 2026-12-23) but not in 0.8.0. Leave them out until they ship, or cover them with the version notice:
 
-Reviewed on 2026-10-15 against app checkout `6d261befc595fe3db8bcd1f43ed8069011e96526` (`fix/engine-pass-2`). This updates workflow documentation for the 0.8 release; it does not certify the entire current checkout as released. The version notice compares the latest published version with 0.8 at site build time.
+- One Settings window, profiles in the top bar, and a Help menu
+- **Batches** renamed to **Batch History**
+- Pool mining and matching shows with TMDB
+- Mining options, and more automatic picking rules
+- Hiding words auto mode skips
+
+## Notes from the last review
+
+Every page was compared with the 0.8.0 code, and the word colors, analyzer, dictionaries, and mining a word were also checked in the running app.
+
+- Common particles are on the default Ignore List, so they get green underlines.
+- Punctuation gets a red underline, which looks like an app bug. Remove the note in `reference/colors.mdx` once it's fixed.
+- Issues #235–#248 list known app bugs. Don't describe those behaviors as intended.
 
 Additional sources: `src/media/`, `src/epub.rs`, `src/anki/tsunagi.rs`, `src-tauri/src/batches.rs`, `src-tauri/ui/src/lib/stores/auto.ts`, `src-tauri/ui/src/lib/stores/file.ts`, and the Anki, Local Media, Auto Mode, Profiles, EPUB, and batch dialogs.
 
@@ -99,10 +112,10 @@ Additional sources: `src/media/`, `src/epub.rs`, `src/anki/tsunagi.rs`, `src-tau
 ## Release check
 
 - Compare changed menus, defaults, field mappings, formats, and failure states with these guides.
-- Check which features are in the published release. Keep the version notice until 0.8 is available; update its target when documenting a later unreleased workflow.
+- Check which features are in the published release. The version notice stays silent for 0.8 and later; update its target before documenting an unreleased workflow.
 - Review screenshots and recordings against the current app. Capture real app windows with sample data; do not substitute illustrations for screenshots.
 - Run `npm run check:docs` to build MDX and check generated local links, anchors, images, and video sources. Pull requests run this check automatically.
 - Rebuild the static site after an app release using the docs deployment workflow. A daily scheduled deployment also refreshes installer links and version notices; it can lag a new release by up to a day.
 - After deployment, inspect desktop/mobile navigation, downloads, new workflows, and keyboard access. The local build does not verify external services or published hosting.
 
-The workflow refresh includes real app dialog captures made with disposable Yomine data and no Anki writes. The comprehension interval was checked against `src/anki/state.rs`, `src/anki/comprehensibility.rs`, and `src-tauri/src/dto.rs`: it controls credit and markings, not whether an established vocabulary match is filtered.
+`word-*.png`, `analyzer-*.png`, `frequency-dictionaries.png`, and `app-overview.png` come from the 0.8.0 app with made-up subtitles and a stand-in Anki. The app's `docs/TESTING_THE_APP.md` describes that setup. The comprehension interval was checked against `src/anki/state.rs`, `src/anki/comprehensibility.rs`, and `src-tauri/src/dto.rs`: it controls credit and markings, not whether an established vocabulary match is filtered.

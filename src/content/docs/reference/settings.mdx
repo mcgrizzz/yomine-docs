@@ -1,6 +1,8 @@
 ---
 title: Settings and defaults
 description: Connection addresses, local media defaults, auto mode limits, and saved profile settings.
+sidebar:
+  order: 4
 ---
 
 import DocsVersionNotice from '../../../components/DocsVersionNotice.astro';
@@ -51,21 +53,21 @@ The mpv IPC endpoint is `/tmp/mpv-socket` on macOS/Linux and `\\.\pipe\tmp\mpv-s
 | --- | --- | --- |
 | Active mode | Off | Off, Review, or Mine; choose beside the source title |
 | Stopping condition | Fixed count | Alternative is Score threshold |
-| Fixed count | 10 | Maximum picks per video |
+| Fixed count | 10 | Maximum picks per video, from 1 to 50 |
 | Score threshold | 80 | Minimum score when threshold mode is selected |
 | Threshold-mode card cap | 40 | Optional limit; No cap removes it |
 
-Word-type and JLPT points are configurable. Saved automatic mode restores as Review at startup, including when the previous mode was Mine. [Use auto mode](/guides/auto-mode/).
+Word-type and JLPT points are configurable, from −50 to 50. Saved automatic mode restores as Review at startup, including when the previous mode was Mine. [Use auto mode](/guides/auto-mode/).
 
 ## Appearance and table layout
 
-Use **Appearance → Themes** to choose or edit a theme. **Appearance → Appearance Settings** adjusts UI scale, definition scale, Japanese font, and knowledge marking. Scales default to 100%; Japanese text defaults to sans-serif and knowledge underlines initially show every state.
+Use **Appearance → Themes** to choose or edit a theme. **Appearance → Appearance Settings** adjusts UI scale (75–150%), definition scale (50–150%), and sentence marking. Both scales default to 100%, and every [underline color](/reference/colors/) shows by default. The **字** button in the top bar switches Japanese text between sans-serif, the default, and serif.
 
 Right-click the results header and select **Edit columns…** to reorder or hide columns. The Term column remains visible. Hiding JLPT also hides its per-term level tag.
 
 ## Dictionaries and text filters
 
-New frequency dictionary settings default to enabled with weight `1.0`. Refresh the table after dictionary changes. Text Filters apply regex replacements before analysis; test a sample and use **Save & Apply** to reprocess a loaded source.
+New frequency dictionaries start enabled with weight `1.0`. The table updates after you save dictionary changes. Text Filters apply regex replacements before analysis; test a sample and use **Save & Apply** to reprocess a loaded source.
 
 ## Profiles and persisted data
 

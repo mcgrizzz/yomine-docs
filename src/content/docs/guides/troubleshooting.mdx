@@ -1,6 +1,6 @@
 ---
 title: "Troubleshooting"
-description: "Choose a symptom and find the next thing to check."
+description: "Fixes for opening files, connecting Anki, Yomitan, and players, mining cards, and updating."
 tableOfContents: false
 prev: false
 next: false
@@ -88,7 +88,7 @@ For **Local**, check the paired video, timestamps, ffmpeg, and the target note t
 
 <Disclosure id="asbplayer-stays-yellow" title="asbplayer stays yellow" variant="troubleshooting">
 
-Check that its WebSocket client is enabled and uses Yomine's port, normally `8766`. Yellow also warns when the loaded video is in a background tab—return to it before recording.
+Choose **asbplayer** in the top bar. In asbplayer, check that the WebSocket client is enabled and uses Yomine's port, normally `8766`. Yellow also warns when the loaded video is in a background tab—return to it before recording.
 
 </Disclosure>
 
@@ -106,7 +106,7 @@ Connect asbplayer or mpv and check that you loaded the matching video. TXT and E
 
 <Disclosure id="mpv-is-not-detected" title="mpv isn't detected" variant="troubleshooting">
 
-Launch it from Yomine's mpv menu and locate the executable if prompted. A manually launched player needs the [documented IPC endpoint](/guides/local-media/#start-mpv-yourself).
+Open a local video, then select **mpv** in the top bar. If Yomine can't find mpv, it asks you to locate it. A manually launched player needs the [documented IPC endpoint](/guides/local-media/#start-mpv-yourself).
 
 </Disclosure>
 
@@ -126,7 +126,7 @@ Read the displayed error. Test both connections and check that Yomitan can defin
 
 <Disclosure id="auto-mode-selects-no-cards" title="Auto mode picks nothing" variant="troubleshooting">
 
-Load a timestamped video and confirm Anki and Yomitan are ready. Relax filters or lower the score threshold. Already-mined words, missing definitions, and shared sentences can reduce the count. Search text does not limit picks.
+Load a timestamped video and confirm Anki and Yomitan are ready. Relax filters or lower the score threshold. Yomine skips words you've already mined, words Yomitan has no entry for, and second picks from the same sentence. Search text does not limit picks.
 
 </Disclosure>
 
@@ -138,13 +138,19 @@ Open **Mining → Batches**. Use **Mine N cards** for notes not created, and **R
 
 <Disclosure id="known-word-filtering-is-unavailable" title="Yomine doesn't recognize my Anki words" variant="troubleshooting">
 
-Test Anki, refresh note types, check Term and Reading against a sample note, save, and refresh the table. A working connection can still have incorrect mappings.
+Test Anki, refresh the note types, check **Term** and **Reading** against a sample note, and save. A working connection can still have incorrect mappings.
+
+</Disclosure>
+
+<Disclosure id="word-colors" title="I don't understand the word colors" variant="troubleshooting">
+
+Underlines show your Anki cards: red means no card, blue new, orange young, and green mature. [What the word colors mean](/reference/colors/) also explains the symbols, and what to check when there are no underlines.
 
 </Disclosure>
 
 <Disclosure id="frequency-ranking-looks-wrong" title="Frequency ranking looks wrong" variant="troubleshooting">
 
-Check enabled dictionaries and weights in **Mining → Frequency Dictionaries**, then refresh. Include unranked terms if you want words absent from the dictionaries.
+Check which dictionaries are ticked and their weights in **Mining → Frequency Dictionaries**, then **Save Settings**. Include unranked terms if you want words absent from the dictionaries.
 
 </Disclosure>
 

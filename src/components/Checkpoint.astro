@@ -9,7 +9,8 @@ const { label = 'Ready when' } = Astro.props;
 <style>
   .checkpoint { display: flex; align-items: flex-start; gap: 0.7rem; margin-block: 1.25rem; padding-block: 0.7rem; border-block: 1px solid var(--docs-line); }
   svg { flex-shrink: 0; width: 1.3rem; height: 1.3rem; margin-top: 0.15rem; fill: none; stroke: var(--sl-color-accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-  .label { display: block; color: var(--sl-color-accent); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+  .label { display: block; margin-top: 0; color: var(--sl-color-accent); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
   .result { color: var(--docs-ink); font-size: 0.94rem; line-height: 1.6; }
+  .checkpoint > div, .checkpoint > div > * { margin-block: 0; }
   .result :global(p) { margin: 0; }
 </style>

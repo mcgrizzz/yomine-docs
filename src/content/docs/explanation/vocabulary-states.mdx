@@ -1,35 +1,25 @@
 ---
 title: Vocabulary and sentence states
-description: Understand known, mined, ignored, and unknown-frequency terms and the sentence comprehension estimate.
+description: How Yomine decides which words you know, have mined, or have ignored, and how it estimates comprehension.
 sidebar:
   order: 2
 ---
 
 Yomine combines several independent signals. A term can be common but unknown, mined but not mature, or ignored even though it exists in Anki.
 
-## Anki knowledge states
+## How well you know a word
 
-![A sentence with color-coded knowledge underlines marking vocabulary states term by term.](../../../assets/knowledge-underlines.png)
+Yomine reads the review interval of your Anki cards and puts each word in one of four states: not in Anki, new, young, or mature. The table underlines words by state. [What the word colors mean](/reference/colors/) lists them.
 
-Sentence knowledge markings use the comprehension credit assigned to matched vocabulary:
+**Review interval for full credit**, in **Settings → Anki**, sets when a word becomes mature. It defaults to 30 days. Shorter intervals get partial credit in comprehension estimates. Ignored words get full credit, because you've said you don't need them.
 
-- **Unknown:** no matching mapped card was found.
-- **New:** a matching card exists but has not developed a review interval.
-- **Young:** the interval is below the full-credit interval.
-- **Mature:** the interval meets or exceeds the full-credit setting.
-
-**Review interval for full credit**, under **Settings → Anki → Comprehension estimate**, defaults to 30 days. Shorter review intervals receive partial comprehension credit. Ignored terms can also receive full credit because you have explicitly excluded them.
-
-Confirmed matches to mapped Anki vocabulary are filtered from the mining table regardless of review interval. Maturity describes comprehension credit; it does not control whether an existing word is offered for mining. Possible matches remain separate so you can inspect uncertain spellings or readings.
+Any word with a matching Anki card is left out of the table, even a new one. The interval affects colors and estimates, not which words you can mine. Uncertain matches stay in the table so you can check the spelling or reading yourself.
 
 ## Mined terms and sentences
 
-A mined marker can come from two places:
+A word is marked as mined when Yomine made a card for it from this file, now or in an earlier session, and the card is still in Anki.
 
-- A mapped Anki note already contains the term.
-- Yomine created the note during the current session.
-
-When a Sentence field is mapped, Yomine can also mark the exact displayed sentence. Term-level and sentence-level matches are related but not identical: the same term can exist in Anki while a particular sentence remains unmined.
+When a **Sentence** field is mapped, Yomine also marks sentences you already have a card for. The two are separate: you can have a card for a word without having mined the sentence you're looking at.
 
 ## Ignored terms
 
@@ -37,8 +27,8 @@ The ignore list is a Yomine preference, not an Anki state. It removes noise or u
 
 ## Unknown frequency
 
-A term has unknown frequency when none of the enabled dictionaries provides a value. This does not mean the term is unknown to Anki or invalid Japanese. Use the `?` filter based on whether unmatched vocabulary is useful to your task.
+A term has unknown frequency when none of the enabled dictionaries provides a value. This does not mean the term is missing from Anki or invalid Japanese. Tick **Unranked** above the table to include these words.
 
 ## Comprehension estimates
 
-Sentence comprehension is estimated from the Anki states of recognized terms. It is a prioritization aid, not a language test score. The estimate becomes less meaningful when notetypes are unmapped, mappings are incomplete, or the source contains vocabulary outside the enabled analysis data.
+Sentence comprehension is estimated from the Anki states of recognized terms. It is a prioritization aid, not a language test score. The estimate becomes less meaningful when note types are unmapped, mappings are incomplete, or the source contains vocabulary outside the enabled analysis data.

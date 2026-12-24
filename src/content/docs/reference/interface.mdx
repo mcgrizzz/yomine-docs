@@ -1,6 +1,8 @@
 ---
 title: Interface and menus
-description: Find source loading, mining, appearance, integration, and status controls.
+description: What each button, menu item, and status light does.
+sidebar:
+  order: 3
 ---
 
 import DocsVersionNotice from '../../../components/DocsVersionNotice.astro';
@@ -29,18 +31,18 @@ import DocsVersionNotice from '../../../components/DocsVersionNotice.astro';
 
 ## Mining menu
 
-- **Ignore List** reviews saved ignored terms.
+- **Ignore List** shows the words you've ignored, and imports or exports the list.
 - **Part of Speech Filters** controls visible word types.
-- **Text Filters** removes or replaces source text before analysis; use its sample test before saving.
-- **Frequency Dictionaries** installs, enables, and weights ranking sources.
+- **Text Filters** removes or replaces source text before analysis; it has presets, and a sample test to try before saving.
+- **Frequency Dictionaries** installs, enables, hides, and weights ranking sources.
 - **Auto Mode** configures automatic card selection and count/score limits.
-- **Batches** opens recorded batch summaries and the latest batch's recovery actions.
+- **Batches** opens recorded batch summaries and the latest batch's recovery actions. It's disabled until you mine something.
 - **Frequency Analyzer** builds frequency data from a collection of files.
 
 ## Appearance menu
 
 - **Themes** opens the theme selection/editor window.
-- **Appearance Settings** adjusts interface and definition scale, font, and knowledge marking.
+- **Appearance Settings** adjusts interface and definition scale, and which [word colors](/reference/colors/) show.
 
 ## Settings menu
 
@@ -67,7 +69,7 @@ See [results controls](/reference/results/), [local video mining](/guides/local-
 | Half-filled circle | Starting, checking, or syncing |
 | Empty circle | Integration is unavailable or stopped |
 
-asbplayer and mpv indicators open their menus. mpv provides playback and seeking; it is not the Local media readiness check. Confirm ffmpeg in **Settings → Local Media**.
+The top bar shows **mpv** in Local mode and **asbplayer** in asbplayer mode. Select **mpv** to open the loaded video in it, or **asbplayer** for its menu. mpv only plays and seeks. Card audio and screenshots need ffmpeg, which you can check in **Settings → Local Media**.
 
 ## Dialog behavior
 

@@ -1,0 +1,12 @@
+---
+interface Props { state: 'unknown' | 'new' | 'young' | 'mature'; }
+const { state } = Astro.props;
+---
+<span class:list={['color-key', state]}><slot /></span>
+<style>
+  .color-key { padding-bottom: 0.15rem; border-bottom: 3px solid; color: var(--docs-ink); font-weight: 650; white-space: nowrap; }
+  .unknown { border-color: #ff5555; }
+  .new { border-color: #62a0ea; }
+  .young { border-color: #ffb86c; }
+  .mature { border-color: #3ddc68; }
+</style>

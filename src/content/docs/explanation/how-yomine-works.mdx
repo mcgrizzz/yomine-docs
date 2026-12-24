@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-Yomine turns a source file into a vocabulary workspace in several stages. Each stage answers a different question, which is why changing dictionaries or Anki settings can require a refresh.
+Yomine turns a source file into a vocabulary workspace in several stages. Each stage answers a different question, so a change to your dictionaries, filters, or Anki cards can change the table without reopening the file.
 
 ## 1. Parse the source
 
@@ -19,7 +19,7 @@ The tokenizer divides each sentence into words and expressions, normalizes readi
 
 Enabled frequency dictionaries provide ranks for recognized terms. Yomine combines those values using the configured source weights. Frequency information also helps choose among possible segmentations.
 
-Terms absent from every enabled source remain available as unknown-frequency terms when the `?` filter is enabled.
+Terms absent from every enabled source still appear when **Unranked** is ticked.
 
 ## 4. Compare with Anki
 
@@ -39,9 +39,9 @@ Occurrences of the same term are grouped together. The table then exposes:
 - Anki and mined states
 - Optional definition and card-creation actions from Yomitan
 
-## Why refresh exists
+## When to refresh
 
-The processed table is a snapshot. Changes to dictionaries, weights, Anki mappings, review history, ignored terms, filters, or player state do not always rebuild it automatically. Refreshing reapplies that external state without reopening the source.
+The table updates by itself after you save dictionary or Anki settings. With Tsunagi connected, it also follows changes you make in Anki.
 
-Use **🔄**, <kbd>F5</kbd>, or <kbd>Ctrl</kbd>/<kbd>Command</kbd> + <kbd>R</kbd> after those changes.
+Rows you've mined or ignored stay visible so you don't lose your place. Use **🔄**, <kbd>F5</kbd>, or <kbd>Ctrl</kbd>/<kbd>Command</kbd> + <kbd>R</kbd> to clear them out, or whenever the table looks out of date.
 

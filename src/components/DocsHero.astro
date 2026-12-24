@@ -1,5 +1,6 @@
 ---
-import preview from '../assets/readme-hero.gif';
+import { Image } from 'astro:assets';
+import preview from '../assets/app-overview.png';
 import DefaultHero from '@astrojs/starlight/components/Hero.astro';
 const isHome = Astro.url.pathname === '/';
 ---
@@ -7,7 +8,7 @@ const isHome = Astro.url.pathname === '/';
   <div class="hero-copy">
     <p class="eyebrow">Learn from your own content</p>
     <h1 id="_top">Find words<br />worth learning.</h1>
-    <p class="intro">Filter out words already in Anki. Find useful vocabulary in your videos and books, then mine it with the sentence it came from.</p>
+    <p class="intro">Yomine is a free desktop app for learning Japanese. It lists the words in your videos and books that you don't have in Anki yet, and turns the ones you choose into cards.</p>
     <div class="hero-actions">
       <a class="start" href="/getting-started/install/">I'm new to mining <span aria-hidden="true">→</span></a>
       <a class="choose" href="/getting-started/connect/">Already mine cards? <span>Connect your setup →</span></a>
@@ -16,7 +17,7 @@ const isHome = Astro.url.pathname === '/';
   <figure class="app-preview">
     <div class="window-bar"><span></span><span></span><span></span><small>Your words, in context</small></div>
     <a href={preview.src} target="_blank" rel="noopener" aria-label="Open full-size Yomine screenshot">
-      <img src={preview.src} alt="Yomine vocabulary mining demonstration." width={preview.width} height={preview.height} loading="eager" decoding="async" />
+      <Image src={preview} alt="Yomine's table of words from one episode, each with its sentence, JLPT level, and frequency. Two words are selected and ready to mine." widths={[640, 960, 1400, preview.width]} sizes="(max-width: 48rem) 100vw, 55vw" format="webp" loading="eager" />
     </a>
     <figcaption>Each word keeps the sentence it came from.</figcaption>
   </figure>

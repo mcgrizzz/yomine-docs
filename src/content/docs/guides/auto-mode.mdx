@@ -1,6 +1,6 @@
 ---
-title: "Let Yomine pick words"
-description: "Review suggested words from each video before mining them."
+title: "Auto mode"
+description: "Let Yomine pick useful words from each video, and check them before mining."
 tableOfContents: false
 prev: false
 next: false
@@ -31,13 +31,15 @@ Start with **Review** so you can check its picks before creating cards.
 
    <Screenshot src={auto} alt="Auto Mode settings with fixed count, score threshold, and scoring controls." caption="Fixed count is a maximum. A video can have fewer eligible words." />
 
-2. **Choose Review.**
+2. **Open a video, then choose Review.**
 
    <span id="start-with-review"></span>
 
-   Open the **Auto mode** menu, choose **Review**, then open a video.
+   Select **Auto mode** beside the title and choose **Review**. Yomine picks words from the open video right away, and from each video you open after it.
 
-   <Screenshot src={autoReview} alt="Auto mode set to Review, waiting for new subtitles, beside Select picks." />
+   Don't see **Auto mode**? It appears once Anki and Yomitan are connected and a video is loaded.
+
+   <Screenshot src={autoReview} alt="Auto mode set to Review, waiting for the next video's subtitles, beside Select picks." />
 
 3. **Check the picks.**
 
@@ -45,7 +47,7 @@ Start with **Review** so you can check its picks before creating cards.
 
 4. **Mine the selection.**
 
-   Select **Mine N cards** in review. Check the summary when it finishes. The next video gets a new set of picks.
+   Select **Mine N cards** in review. Check the summary when it finishes. The next video gets a new set of picks. Cards made this way get the `yomine::auto` tag in Anki.
 
 </Steps>
 
@@ -57,7 +59,7 @@ The score adds frequency, word-type, and JLPT points. Frequency points adapt to 
 
 Choose **Fixed count** for a card limit, or **Score threshold** for a minimum score with an optional cap. POS, JLPT, frequency, and uncertain-match controls affect picks. Search text is ignored.
 
-Already-mined words, missing definitions, and shared sentences can reduce the count. [Settings and defaults](/reference/settings/#auto-mode).
+Each sentence gives at most one pick. Yomine skips words you've already mined, words Yomitan has no entry for, and words missing from your frequency dictionaries. [Settings and defaults](/reference/settings/#auto-mode).
 
 Open **Why score** in review to inspect a word's points.
 
@@ -69,7 +71,7 @@ Open **Why score** in review to inspect a word's points.
 
 Open a folder or several local videos to make a queue. In asbplayer, use **Follow new videos**.
 
-Processed videos can be skipped. **Mine anyway** runs one again. Review those picks before repeating a video.
+Yomine doesn't repeat a video it has already done. **Review anyway** or **Mine anyway** runs it again. In review, **Skip video** moves on to the next one.
 
 </Disclosure>
 

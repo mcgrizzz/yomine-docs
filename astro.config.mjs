@@ -6,11 +6,14 @@ import starlightKbd from 'starlight-kbd';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://www.yomine.dev',
+  site: 'https://yomine.dev',
   redirects: {
+    '/guides/initial-setup/': '/getting-started/install/',
+    '/reference/keybinds/': '/reference/shortcuts/',
+    '/getting-started/first-session/': '/getting-started/first-card/',
     '/guides/failflows/': '/guides/troubleshooting/',
-    '/guides/workflows/': '/getting-started/first-session/',
-    '/guides/watch-and-mine/': '/getting-started/first-session/',
+    '/guides/workflows/': '/getting-started/first-card/',
+    '/guides/watch-and-mine/': '/getting-started/first-card/',
     '/guides/mining-results/': '/reference/results/',
     '/reference/troubleshooting/': '/guides/troubleshooting/',
     '/reference/improve-docs/': 'https://github.com/mcgrizzz/Yomine/issues',
@@ -42,14 +45,16 @@ export default defineConfig({
         ] },
         { label: 'Do more', collapsed: true, items: [
           { label: 'Mining queue', link: 'guides/mining' },
-          { label: 'Automatic picks', link: 'guides/auto-mode' },
+          { label: 'Auto mode', link: 'guides/auto-mode' },
+          { label: 'Anki connections & fields', link: 'guides/anki' },
           { label: 'Frequency dictionaries', link: 'guides/frequency-dictionaries' },
           { label: 'Build a frequency dictionary', link: 'guides/frequency-analyzer' },
           { label: 'Separate profiles', link: 'guides/profiles' },
         ] },
         { label: 'Help', items: [
-          { label: 'Recover a batch', link: 'guides/batch-recovery' },
+          { label: 'Word colors', link: 'reference/colors' },
           { label: 'Troubleshooting', link: 'guides/troubleshooting' },
+          { label: 'Recover a batch', link: 'guides/batch-recovery' },
         ] },
         { label: 'Reference', collapsed: true, autogenerate: { directory: 'reference' } },
         { label: 'How it works', collapsed: true, autogenerate: { directory: 'explanation' } },

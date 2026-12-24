@@ -23,9 +23,9 @@ The **Frequency Analyzer** counts words in a collection of files. Export those c
 
 1. **Open Mining → Frequency Analyzer.**
 
-   Add files or a folder. A folder includes supported files in its subfolders. Remove any paths you don't want counted.
+   Add files or a folder. A folder includes supported files in its subfolders. Untick any files you don't want counted.
 
-   <Screenshot src={start} alt="Frequency Analyzer with five subtitle files selected." caption="Choose the collection your dictionary should represent." />
+   <Screenshot src={start} alt="Frequency Analyzer with five subtitle files selected." caption="Choose files like the ones you want to read or watch." />
 
 2. **Choose whether to balance by source, then start.**
 
@@ -42,15 +42,15 @@ The **Frequency Analyzer** counts words in a collection of files. Export those c
 <span id="export-the-result"></span>
 <Steps>
 
-1. **Choose an output folder and fill in the metadata.**
+1. **Name your dictionary.**
 
-   Give the dictionary a title, author, source URL, and revision prefix.
+   Fill in the title, author, URL, revision prefix, and description under **Export Options**.
 
 2. **Choose Yomitan ZIP, CSV, or both.**
 
    **Exclude hapax** leaves out words that appear only once. **Pretty JSON** makes the archive easier to inspect, but larger.
 
-3. **Export, then install the ZIP.**
+3. **Select Export…, choose a folder, then install the ZIP.**
 
    Use **Mining → Frequency Dictionaries** in Yomine, or import it into Yomitan.
 
@@ -58,9 +58,9 @@ The **Frequency Analyzer** counts words in a collection of files. Export those c
 
 <Disclosure title="Stop or start over" variant="info">
 
-You can cancel from the progress view without replacing your existing result. **New Analysis** clears the previous files and results so you can choose a new collection.
+**Cancel Analysis** stops without replacing your existing result. **← Back to file selection** lets you change the files and run it again.
 
-<Screenshot src={progress} alt="Frequency Analyzer processing the second of five subtitle files with progress and a Cancel button." />
+<Screenshot src={progress} alt="Frequency Analyzer with one of five files done, a progress bar, and Cancel Analysis." />
 
 </Disclosure>
 
